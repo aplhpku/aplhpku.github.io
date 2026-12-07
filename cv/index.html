@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Google Tag Manager / Analytics Anda -->
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio & CV — Harzen Meirisna</title>
+    <style>
+        :root {
+            --bg-main: #070709;
+            --bg-card: rgba(20, 20, 24, 0.78);
+            --accent: #ff6b00;
+            --accent-hover: #ff852b;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 32px 20px 60px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Latar Belakang Grid & Glow */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
+            -webkit-mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
+            z-index: -2;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            top: -150px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* Navigasi Atas */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+            background: rgba(255, 107, 0, 0.1);
+            transform: translateX(-3px);
+        }
+
+        /* Kartu Bagian */
+        .section-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section-card:nth-child(2) { animation-delay: 0.1s; }
+        .section-card:nth-child(3) { animation-delay: 0.2s; }
+        .section-card:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Profil CV */
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        h1 span { color: var(--accent); }
+
+        .bio {
+            color: var(--text-secondary);
+            max-width: 560px;
+            font-size: 0.98rem;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #ff6b00 0%, #e65100 100%);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 13px 24px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Judul Sub-bagian */
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Timeline Pengalaman */
+        .timeline-item {
+            border-left: 2px solid rgba(255, 107, 0, 0.35);
+            padding-left: 20px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-year {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .timeline-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 2px 0;
+        }
+
+        .timeline-place {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: #d4d4d8;
+        }
+
+        /* Tag Keahlian */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #e4e4e7;
+            transition: border-color 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Grid Portfolio Karya */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 107, 0, 0.45);
+            background: rgba(255, 107, 0, 0.04);
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card h3 {
+            font-size: 1.05rem;
+            margin: 6px 0 8px;
+        }
+
+        .project-card p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #52525b;
+        }
+
+        @media (max-width: 640px) {
+            .section-card { padding: 26px 20px; }
+            h1 { font-size: 1.85rem; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="ambient-orb"></div>
+
+    <div class="wrapper">
+        <nav class="top-nav">
+            <a href="/" class="btn-back">&larr; Kembali ke Beranda</a>
+        </nav>
+
+        <!-- Bagian 1: Ringkasan Profil -->
+        <section class="section-card">
+            <div class="profile-header">
+                <div>
+                    <div class="role-badge">Curriculum Vitae & Portfolio</div>
+                    <h1>Harzen <span>M</span></h1>
+                    <p class="bio">
+                        Drafter Engineering manufaktur kontraktor interior.
+                        Freelance Design & Build interior, Furniture.
+                        On going Sistem Informasi.
+                    </p>
+                </div>
+                <a href="https://www.linkedin.com/in/harzen-meirisna-bb8b86a0/" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-contact">
+                    Hubungi Saya
+                </a>
+            </div>
+        </section>
+
+        <!-- Bagian 2: Pengalaman & Latar Belakang -->
+        <section class="section-card">
+            <h2>Pengalaman & Perjalanan</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">Sep 2016 — Sekarang</div>
+                <div class="timeline-title">Engineering Drafter</div>
+                <div class="timeline-place">PT. Harfit International</div>
+                <p class="timeline-desc">Site survey & measurement, membuat gambar kerja, merancang konstruksi.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Des 2015 — Sep 2016</div>
+                <div class="timeline-title">Interior Designer</div>
+                <div class="timeline-place">PT JIP</div>
+                <p class="timeline-desc">Mendesign, mencari supplier, site survey & mewujudkankemauan klien.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Agus 2015 — Des 2015</div>
+                <div class="timeline-title">Interior Designer</div>
+                <div class="timeline-place">Heinrich Kitchen</div>
+                <p class="timeline-desc">Mendesign, mencari supplier, site survey & mewujudkan kemauan klien.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Sep 2014 — Agus 2015</div>
+                <div class="timeline-title">Drafter</div>
+                <div class="timeline-place">PT PiEE Internasional</div>
+                <p class="timeline-desc">Membuat gambar kerja, merancang konstruksi.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Sep 2000 — Sep 2014</div>
+                <div class="timeline-title">Produksi & Drafter</div>
+                <div class="timeline-place">PT Harfit International</div>
+                <p class="timeline-desc">Helper & basic drafter dengan meja gambar.</p>
+            </div>
+        </section>
+
+        <!-- Bagian 3: Keahlian Utama -->
+        <section class="section-card">
+            <h2>Keahlian & Kompetensi</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Autodesk Autocad</span>
+                <span class="skill-tag">Autodesk 3D Max + Vray</span>
+                <span class="skill-tag">Google SketchUp</span>
+                <span class="skill-tag">Adobe Photoshop</span>
+                <span class="skill-tag">CorelDraw</span>
+                <span class="skill-tag">PC troubleshooting, Hardware & Software</span>
+                <span class="skill-tag">Basic Networking</span>
+                <span class="skill-tag">Studying Sistem Informasi, menunjang bisnis dengan teknologi</span>
+            </div>
+        </section>
+
+        <!-- Bagian 4: Portfolio Karya -->
+        <section class="section-card">
+            <h2>Portfolio & Proyek Pilihan</h2>
+            <div class="portfolio-grid">
+                <div class="project-card">
+                    <span class="project-tag">Web Platform</span>
+                    <h3>Portal Harzen Web Apps</h3>
+                    <p>Platform terpusat berisi berbagai alat bantu digital berbasis browser dengan antarmuka modern berkecepatan tinggi.</p>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Segera Hadir</span>
+                    <h3>Proyek Aplikasi Berikutnya</h3>
+                    <p>Ruang khusus untuk menampilkan studi kasus dan aplikasi web fungsional yang sedang dalam tahap pengembangan.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Harzen Meirisna &bull; harzenm.com
+        </footer>
+    </div>
+
+</body>
+</html>
