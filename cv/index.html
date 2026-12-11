@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://googletagmanager.com/gtag/js?id=G-9EXSTJYXPT"></script>
+    <!-- Google Tag Manager / Analytics Anda -->
+    <script async src="https://googletagmanager.com"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
-      gtag('config', 'G-9EXSTJYXPT');
     </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio & CV — Harzen M</title>
+    <title>Portfolio & CV</title>
     <style>
         :root {
             --bg-main: #070709;
@@ -101,6 +99,18 @@
             border-color: var(--accent);
             background: rgba(255, 107, 0, 0.1);
             transform: translateX(-3px);
+        }
+
+        .btn-gallery {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .btn-gallery:hover {
+            color: var(--accent-hover);
         }
 
         /* Kartu Bagian */
@@ -323,6 +333,7 @@
     <div class="wrapper">
         <nav class="top-nav">
             <a href="/" class="btn-back">&larr; Kembali ke Beranda</a>
+            <a href="galeri.html" class="btn-gallery">Lihat Galeri Proyek &rarr;</a>
         </nav>
 
         <!-- Bagian 1: Ringkasan Profil -->
@@ -337,7 +348,7 @@
                         On going Sistem Informasi.
                     </p>
                 </div>
-                <a href="https://www.linkedin.com/in/harzen-m-bb8b86a0" 
+                <a href="https://www.linkedin.com/in/harzen-meirisna-bb8b86a0/" 
                    target="_blank" 
                    rel="noopener noreferrer" 
                    class="btn-contact">
