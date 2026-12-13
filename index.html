@@ -60,54 +60,55 @@
             position: relative;
         }
 
-        /* Latar Belakang Grid & Cahaya Ambient Bergerak */
-        .bg-grid {
+        .walking-child {
             position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
-            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
-            z-index: -2;
-        }
-
-        .ambient-orb {
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 107, 0, 0.18) 0%, transparent 70%);
-            filter: blur(60px);
-            z-index: -1;
-            animation: floatOrb 12s ease-in-out infinite alternate;
+            --walker-width: 82px;
+            width: var(--walker-width);
+            height: 112px;
+            bottom: 0;
+            left: 0;
             pointer-events: none;
+            z-index: 0;
+            animation: walk-across 36s linear infinite;
         }
 
-        .orb-1 { top: -150px; left: -100px; }
-        .orb-2 { bottom: -150px; right: -100px; animation-delay: -6s; }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(60px, 40px) scale(1.15); }
+        .walking-child .leg-back,
+        .walking-child .arm-front {
+            transform-origin: 50% 50%;
+            animation: walk-limb 0.42s ease-in-out infinite alternate;
         }
 
-        /* Efek Cahaya Mengikuti Kursor (Mouse Spotlight) */
-        .cursor-glow {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 107, 0, 0.25) 0%, transparent 70%);
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            transition: opacity 0.3s ease;
+        .walking-child .leg-front,
+        .walking-child .arm-back {
+            transform-origin: 50% 50%;
+            animation: walk-limb 0.42s ease-in-out infinite alternate-reverse;
+        }
+
+        .walking-child .child-body {
+            transform-origin: 50% 50%;
+            animation: walk-bob 0.42s ease-in-out infinite alternate;
+        }
+
+        @keyframes walk-across {
+            0% { transform: translateX(0) scaleX(1); }
+            49.9% { transform: translateX(calc(100vw - var(--walker-width))) scaleX(1); }
+            50% { transform: translateX(calc(100vw - var(--walker-width))) scaleX(-1); }
+            99.9% { transform: translateX(0) scaleX(-1); }
+            100% { transform: translateX(0) scaleX(1); }
+        }
+
+        @keyframes walk-limb {
+            to { transform: rotate(28deg); }
+        }
+
+        @keyframes walk-bob {
+            to { transform: translateY(-2px); }
         }
 
         /* Kontainer Utama dengan Glassmorphism & Animasi Masuk */
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 720px;
             width: 100%;
             background: transparent;
@@ -257,6 +258,8 @@
         }
 
         footer {
+            position: relative;
+            z-index: 1;
             margin-top: 32px;
             font-size: 0.85rem;
             color: #52525b;
@@ -268,16 +271,40 @@
             .container { padding: 38px 22px; }
             h1 { font-size: 2.15rem; }
             .features { grid-template-columns: 1fr; }
+                    .walking-child { --walker-width: 62px; height: 88px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Elemen Latar Belakang Animasi -->
-    <div class="bg-grid"></div>
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="cursor-glow" id="cursorGlow"></div>
+    <svg class="walking-child" viewBox="0 0 100 130" aria-hidden="true">
+        <ellipse cx="50" cy="124" rx="25" ry="4" fill="rgba(0, 0, 0, 0.35)"/>
+        <g class="leg-back">
+            <path d="M43 82 L39 101 L34 116" fill="none" stroke="#d99a70" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 116 Q28 119 27 123 L43 123 Q45 119 40 116" fill="#34343a"/>
+        </g>
+        <g class="leg-front">
+            <path d="M57 82 L61 101 L67 116" fill="none" stroke="#efb58a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M67 116 Q74 118 76 123 L61 123 Q59 120 64 116" fill="#ff6b00"/>
+        </g>
+        <g class="arm-back">
+            <path d="M36 57 L27 71 L31 83" fill="none" stroke="#d99a70" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="84" r="4" fill="#d99a70"/>
+        </g>
+        <g class="arm-front">
+            <path d="M64 57 L73 70 L69 82" fill="none" stroke="#efb58a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="69" cy="83" r="4" fill="#efb58a"/>
+        </g>
+        <g class="child-body">
+            <path d="M39 48 Q50 43 61 48 L68 82 Q50 89 32 82 Z" fill="#ff6b00"/>
+            <path d="M40 79 Q50 84 60 79 L62 88 Q50 92 38 88 Z" fill="#315a83"/>
+            <path d="M44 44 L44 50 M56 44 L56 50" stroke="#efb58a" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="50" cy="29" r="19" fill="#efb58a"/>
+            <path d="M32 27 Q31 9 49 9 Q67 9 69 26 Q63 22 59 17 Q49 23 35 21 Z" fill="#493127"/>
+            <circle cx="57" cy="30" r="1.7" fill="#34251f"/>
+            <path d="M62 36 Q65 37 67 35" fill="none" stroke="#a9574d" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+    </svg>
 
     <main class="container">
         <h1>harzen<span>m.com</span></h1>
@@ -310,15 +337,10 @@
     </footer>
 
     <script>
-        // 1. Efek Cahaya Mengikuti Kursor
-        const cursorGlow = document.getElementById('cursorGlow');
         const title = document.querySelector('h1');
         let titleNearby = false;
 
         document.addEventListener('mousemove', (e) => {
-            cursorGlow.style.left = e.clientX + 'px';
-            cursorGlow.style.top = e.clientY + 'px';
-
             const bounds = title.getBoundingClientRect();
             const distanceX = Math.max(bounds.left - e.clientX, 0, e.clientX - bounds.right);
             const distanceY = Math.max(bounds.top - e.clientY, 0, e.clientY - bounds.bottom);
