@@ -158,6 +158,33 @@
             80% { transform: rotate(3deg); }
         }
 
+        .email-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 107, 0, 0.4);
+            border-radius: 999px;
+            background: rgba(255, 107, 0, 0.1);
+            color: #ff9e44;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .email-button:hover {
+            background: rgba(255, 107, 0, 0.2);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .email-button:focus-visible {
+            outline: 2px solid var(--accent-hover);
+            outline-offset: 3px;
+        }
+
         /* Teks Ketik Dinamis */
         .subtitle {
             font-size: 1.15rem;
@@ -308,6 +335,7 @@
 
     <main class="container">
         <h1>harzen<span>m.com</span></h1>
+        <a class="email-button" href="mailto:saya@harzenm.com">Email: saya@harzenm.com</a>
         <p class="subtitle">
             <span id="typedText"></span><span class="typing-cursor"></span>
         </p>
