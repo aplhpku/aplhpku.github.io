@@ -1,40 +1,44 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://googletagmanager.com/gtag/js?id=G-9EXSTJYXPT"></script>
+    <!-- Google tag (gtag.js) - ID Sudah Disamakan -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EXSTJYXPT"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
-      gtag('config', 'G-38X6TJYMZT');
+      gtag('config', 'G-9EXSTJYXPT');
     </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harzen M — Portfolio & Web Apps</title>
-    <meta name="description" content="Situs resmi Harzen M. Temukan portofolio, CV profesional, serta kumpulan aplikasi web praktis untuk mempermudah aktivitas harian Anda.">
-    <meta name="keywords" content="Harzen M, Portfolio, CV, Aplikasi Web Online, Web Apps Indonesia, Solusi Digital">
-    <meta name="author" content="Harzen M">
+    
+    <!-- SEO & Kata Kunci yang Lebih Spesifik -->
+    <title>Harzen Meirisna (Harzen M) — Portfolio, CV & Aplikasi Web Online</title>
+    <meta name="description" content="Situs resmi Harzen Meirisna (Harzen M). Temukan portofolio, CV profesional, serta kumpulan aplikasi web praktis untuk mempermudah aktivitas harian Anda.">
+    <meta name="keywords" content="Harzen Meirisna, Harzen M, Portfolio, CV Profesional, Aplikasi Web Online, Web Apps Indonesia, Solusi Digital">
+    <meta name="author" content="Harzen Meirisna">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://harzenm.com/">
 
     <!-- Pratinjau Saat Dibagikan ke WhatsApp & Media Sosial -->
-    <meta property="og:site_name" content="Harzen M">
-    <meta property="og:title" content="Harzen M — Portfolio & Web Apps">
-    <meta property="og:description" content="Situs aplikasi web praktis untuk mempermudah aktivitas harian dan portofolio digital Harzen M.">
+    <meta property="og:site_name" content="Harzen Meirisna">
+    <meta property="og:title" content="Harzen Meirisna (Harzen M) — Portfolio & Web Apps">
+    <meta property="og:description" content="Ruang digital Harzen Meirisna: portofolio, CV profesional, dan kumpulan aplikasi web praktis.">
     <meta property="og:url" content="https://harzenm.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
+
+    <!-- Pemanggil Font Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
 
     <style>
         :root {
             --bg-black: #000000;
             --text-primary: #ffffff;
             --text-secondary: #a1a1a6;
-            --accent-gold: #e5c158;
-            --accent-gold-hover: #f3d274;
         }
 
         * {
@@ -58,7 +62,7 @@
             overflow-x: hidden;
         }
 
-        /* Pendaran Cahaya Lembut Tanpa Garis */
+        /* Pendaran Cahaya Oranye Lembut */
         body::before {
             content: "";
             position: fixed;
@@ -67,13 +71,13 @@
             transform: translate(-50%, -50%);
             width: 480px;
             height: 480px;
-            background: radial-gradient(circle, rgba(229, 193, 88, 0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.08) 0%, transparent 70%);
             pointer-events: none;
             z-index: 0;
         }
 
         .welcome-container {
-            max-width: 520px;
+            max-width: 560px;
             width: 100%;
             margin: auto 0;
             position: relative;
@@ -86,31 +90,50 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .eyebrow {
-            font-size: 0.8rem;
+        .brand-label {
+            font-size: 0.82rem;
             font-weight: 600;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--accent-gold);
-            margin-bottom: 1.25rem;
+            color: #ff852b;
+            margin-bottom: 1rem;
             display: block;
         }
 
         h1 {
-            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-size: clamp(1.85rem, 5vw, 2.6rem);
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.2;
+            line-height: 1.25;
             margin-bottom: 1rem;
             color: var(--text-primary);
         }
 
         p {
-            font-size: 1.05rem;
+            position: relative;
+            font-size: 1.02rem;
             color: var(--text-secondary);
             line-height: 1.65;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2.25rem;
             font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            height: 1.65em;
+        }
+
+        p span {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            display: block;
+            width: max-content;
+            will-change: transform;
+            animation: text-scroll 10s linear infinite;
+        }
+
+        @keyframes text-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% - 520px)); }
         }
 
         .btn-menu {
@@ -154,8 +177,9 @@
 </head>
 <body>
     <main class="welcome-container">
-        <h1>Selamat Datang.</h1>
-        <p>Silakan masuk untuk menjelajahi.</p>
+        <span class="brand-label">Selamat Datang</span>
+        <h1>Portofolio & Aplikasi Web.</h1>
+        <p><span>Temukan rekam jejak karier, profil profesional, serta rangkaian aplikasi digital yang dirancang untuk mendukung produktivitas Anda.</span></p>
 
         <a href="/menu/" class="btn-menu">
             <span>Masuk</span>
@@ -168,3 +192,4 @@
     </footer>
 </body>
 </html>
+
