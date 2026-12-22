@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://googletagmanager.com/gtag/js?id=G-9EXSTJYXPT"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EXSTJYXPT"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-38X6TJYMZT');
+      gtag('config', 'G-9EXSTJYXPT');
     </script>
 
     <meta charset="UTF-8">
@@ -19,6 +19,8 @@
     <meta name="author" content="Harzen M">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://harzenm.com/">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
 
     <!-- Pratinjau Saat Dibagikan ke WhatsApp & Media Sosial -->
     <meta property="og:site_name" content="Harzen M">
@@ -284,6 +286,29 @@
             line-height: 1.55;
         }
 
+        .feature-typing {
+            display: grid;
+        }
+
+        .feature-typing > span {
+            grid-area: 1 / 1;
+        }
+
+        .feature-typing.is-typing .feature-typing-placeholder {
+            visibility: hidden;
+        }
+
+        .feature-typing.is-typing #featureTypedText::after {
+            content: "";
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            background-color: var(--accent);
+            animation: blink 0.8s infinite;
+        }
+
         footer {
             position: relative;
             z-index: 1;
@@ -341,12 +366,15 @@
         </p>
 
         <div class="features">
-            <a href="/cv" class="feature-box" style="text-decoration: none; color: inherit; display: block;">
+            <a href="../cv/" class="feature-box" style="text-decoration: none; color: inherit; display: block;">
                 <div class="feature-header">
                     <h3><span class="icon-box">CV</span> Portfolio & CV</h3>
                     <span class="tag-soon" style="background: rgba(255, 107, 0, 0.18); color: #ff6b00;">Buka &rarr;</span>
                 </div>
-                    <p>Profil profesional, pengalaman kerja, keahlian, dan rekam jejak karya digital dalam satu halaman interaktif.</p>
+                    <p class="feature-typing" aria-label="Profil profesional, pengalaman kerja, keahlian, dan rekam jejak karya digital dalam satu halaman interaktif.">
+                        <span class="feature-typing-placeholder" aria-hidden="true">Profil profesional, pengalaman kerja, keahlian, dan rekam jejak karya digital dalam satu halaman interaktif.</span>
+                        <span id="featureTypedText" aria-hidden="true"></span>
+                    </p>
             </a>
 
             <div class="feature-box">
@@ -395,6 +423,30 @@
         let phraseIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
+        const featurePhrase = 'Profil profesional, pengalaman kerja, keahlian, dan rekam jejak karya digital dalam satu halaman interaktif.';
+        const featureTypedEl = document.getElementById('featureTypedText');
+        let featureCharIndex = 1;
+        let featureIsDeleting = false;
+
+        function typeFeatureText() {
+            featureTypedEl.textContent = featurePhrase.substring(0, featureCharIndex);
+            let speed = 35;
+
+            if (!featureIsDeleting && featureCharIndex === featurePhrase.length) {
+                featureIsDeleting = true;
+                speed = 2200;
+            } else if (featureIsDeleting && featureCharIndex === 0) {
+                featureIsDeleting = false;
+                speed = 400;
+            } else {
+                featureCharIndex += featureIsDeleting ? -1 : 1;
+            }
+
+            setTimeout(typeFeatureText, speed);
+        }
+
+        featureTypedEl.parentElement.classList.add('is-typing');
+        typeFeatureText();
 
         function typeEffect() {
             const currentPhrase = phrases[phraseIndex];
@@ -421,7 +473,11 @@
             setTimeout(typeEffect, speed);
         }
 
-        document.addEventListener('DOMContentLoaded', typeEffect);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', typeEffect, { once: true });
+        } else {
+            typeEffect();
+        }
     </script>
 
 </body>
