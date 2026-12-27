@@ -145,6 +145,31 @@ html {
     text-align: center;
 }
 
+.brand-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.header-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(212, 163, 89, 0.35);
+    border-radius: 8px;
+    background: rgba(212, 163, 89, 0.08);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.header-email:hover {
+    border-color: #f6d38a;
+    background: rgba(212, 163, 89, 0.18);
+    transform: translateY(-1px);
+}
+
 @media (max-width: 720px) {
     body {
         padding-left: 0 !important;
