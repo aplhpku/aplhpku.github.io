@@ -88,122 +88,6 @@
             z-index: 0;
         }
 
-        .site-header {
-            width: 100vw;
-            max-width: none;
-            margin: 0 0 0 calc(50% - 50vw);
-            padding: 0 clamp(1.25rem, 5vw, 4rem);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .site-header::after {
-            content: "";
-            position: absolute;
-            right: 0;
-            bottom: -1rem;
-            left: 0;
-            height: 1px;
-            background: linear-gradient(
-                to right,
-                transparent,
-                rgba(214, 165, 82, 0.22) 16%,
-                rgba(214, 165, 82, 0.78) 50%,
-                rgba(214, 165, 82, 0.22) 84%,
-                transparent
-            );
-            box-shadow: 0 0 8px rgba(214, 165, 82, 0.16);
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            white-space: nowrap;
-        }
-
-        .brand-mark {
-            display: block;
-            width: 2rem;
-            height: 2rem;
-        }
-
-        .top-nav {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
-
-        .top-nav a {
-            padding: 0.65rem 0.9rem;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .top-nav a:hover,
-        .top-nav a[aria-current="page"],
-        .nav-dropdown > summary:hover,
-        .nav-dropdown[open] > summary {
-            border-color: var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--accent);
-        }
-
-        .nav-dropdown {
-            position: relative;
-        }
-
-        .nav-dropdown > summary {
-            padding: 0.65rem 0.9rem;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 0.88rem;
-            font-weight: 600;
-            list-style: none;
-            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .nav-dropdown > summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .dropdown-menu {
-            position: absolute;
-            top: calc(100% + 0.35rem);
-            right: 0;
-            min-width: 10rem;
-            padding: 0.35rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: var(--surface);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-            text-align: left;
-            z-index: 2;
-        }
-
-        .top-nav .dropdown-menu a {
-            display: block;
-            padding: 0.65rem 0.75rem;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-
         .portal-grid {
             width: min(100%, 980px);
             margin: auto 0;
@@ -296,36 +180,9 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        footer {
-            position: relative;
-            z-index: 1;
-            padding-top: 2rem;
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.03em;
-        }
-
         @media (max-width: 720px) {
             body {
                 padding-top: 1rem;
-            }
-
-            .site-header {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 0.8rem;
-            }
-
-            .top-nav {
-                width: 100%;
-                justify-content: space-between;
-                gap: 0;
-            }
-
-            .top-nav a,
-            .nav-dropdown > summary {
-                padding: 0.6rem 0.55rem;
-                font-size: 0.8rem;
             }
 
             .portal-grid {
@@ -353,36 +210,11 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/site-layout.css">
+    <script src="/assets/js/site-layout.js" defer></script>
 </head>
-<body>
-    <header class="site-header">
-        <a href="/" class="brand" aria-label="Harzen M, Beranda">
-            <svg class="brand-mark" aria-hidden="true" width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="harzenGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#F6D38A"/>
-                        <stop offset="50%" stop-color="#D4A359"/>
-                        <stop offset="100%" stop-color="#9A6F30"/>
-                    </linearGradient>
-                </defs>
-                <path d="M15 12H24V27H32L27 35H24V52H15V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
-                <path d="M40 12H49V52H40V37H32L37 29H40V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
-            </svg>
-            <span>Harzen</span>
-        </a>
-        <nav class="top-nav" aria-label="Navigasi utama">
-            <a href="/" aria-current="page">Beranda</a>
-            <a href="/cv/index.html">Profil</a>
-            <a href="/menu/index.html">Galeri</a>
-            <details class="nav-dropdown">
-                <summary>Aplikasi</summary>
-                <div class="dropdown-menu">
-                    <a href="https://app.harzenm.com">BQ to DL</a>
-                </div>
-            </details>
-        </nav>
-    </header>
-
+<body data-page="home">
+    <div data-site-header></div>
     <main class="portal-grid" aria-label="Pilih halaman">
         <a class="portal-card" href="/cv/index.html">
             <span class="portal-card-icon" aria-hidden="true">
@@ -430,8 +262,6 @@
         </a>
     </main>
 
-    <footer>
-        &copy; 2026 Harzen &bull; harzenm.com
-    </footer>
+    <div data-site-footer></div>
 </body>
 </html>
