@@ -265,6 +265,21 @@
                 animation-iteration-count: infinite !important;
             }
         }
+        .page-content {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+    box-sizing: border-box;
+}
+
+.marquee {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    overflow: hidden;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
     </style>
     <link rel="stylesheet" href="/site-shell.css">
     <script src="/site-shell.js" defer></script>
