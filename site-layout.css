@@ -147,13 +147,29 @@ html {
 
 @media (max-width: 720px) {
     .site-footer {
-        max-width: 440px;
+        max-width: 100%;
+        padding-inline: 1rem;
     }
 
     .site-header {
         align-items: flex-start;
         flex-direction: column;
         gap: 0.8rem;
+        padding-inline: 1rem;
+    }
+
+    .page-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-inline: 0 !important;
+        padding-inline: 1rem !important;
+        box-sizing: border-box;
+    }
+
+    .page-content > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-inline: 0 !important;
     }
 
     .top-nav {
