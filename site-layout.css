@@ -146,6 +146,11 @@ html {
 }
 
 @media (max-width: 720px) {
+    body {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
     .site-footer {
         max-width: 100%;
         padding-inline: 1rem;
