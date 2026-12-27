@@ -10,9 +10,11 @@ html {
 }
 
 .page-content {
-    width: 100%;
-    max-width: 860px;
-    margin-inline: auto;
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 0;
+    box-sizing: border-box;
 }
 
 .site-header {
@@ -144,7 +146,6 @@ html {
 }
 
 @media (max-width: 720px) {
-    .page-content,
     .site-footer {
         max-width: 440px;
     }
