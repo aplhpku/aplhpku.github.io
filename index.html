@@ -42,9 +42,12 @@
 
     <style>
         :root {
-            --bg-black: #000000;
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1a6;
+            --bg-black: #0b0c0f;
+            --surface: #191b20;
+            --text-primary: #f4f4f5;
+            --text-secondary: #858b96;
+            --accent: #d6a552;
+            --border: rgba(255, 255, 255, 0.08);
         }
 
         * {
@@ -62,24 +65,106 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 1.5rem;
+            padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 2rem;
             text-align: center;
             position: relative;
             overflow-x: hidden;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 80px 80px;
         }
 
-        /* Pendaran Cahaya Oranye Lembut */
         body::before {
             content: "";
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 480px;
-            height: 480px;
-            background: radial-gradient(circle, rgba(255, 107, 0, 0.08) 0%, transparent 70%);
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(214, 165, 82, 0.09) 0%, transparent 70%);
             pointer-events: none;
             z-index: 0;
+        }
+
+        .site-header {
+            width: 100vw;
+            max-width: none;
+            margin: 0 0 0 calc(50% - 50vw);
+            padding: 0 clamp(1.25rem, 5vw, 4rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-header::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -1rem;
+            left: 0;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(214, 165, 82, 0.22) 16%,
+                rgba(214, 165, 82, 0.78) 50%,
+                rgba(214, 165, 82, 0.22) 84%,
+                transparent
+            );
+            box-shadow: 0 0 8px rgba(214, 165, 82, 0.16);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            border: 1px solid rgba(214, 165, 82, 0.5);
+            border-radius: 8px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: -0.08em;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .top-nav a {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .top-nav a:hover,
+        .top-nav a[aria-current="page"] {
+            border-color: var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--accent);
         }
 
         .welcome-container {
@@ -101,7 +186,7 @@
             font-weight: 600;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: #ff852b;
+            color: var(--accent);
             margin-bottom: 1rem;
             display: block;
         }
@@ -147,20 +232,29 @@
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            background: linear-gradient(135deg, #ff6b00 0%, #e65100 100%);
-            color: #ffffff;
+            border: 1px solid rgba(214, 165, 82, 0.78);
+            background: linear-gradient(135deg, rgba(214, 165, 82, 0.2), rgba(214, 165, 82, 0.08));
+            color: #f0c36e;
             font-weight: 700;
             font-size: 0.95rem;
             padding: 0.9rem 2.1rem;
             border-radius: 10px;
             text-decoration: none;
-            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 0 26px rgba(214, 165, 82, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .btn-menu:hover {
-            background: linear-gradient(135deg, #ff852b 0%, #ff6b00 100%);
+            border-color: #e6bd75;
+            background: linear-gradient(135deg, rgba(214, 165, 82, 0.3), rgba(214, 165, 82, 0.13));
+            color: #ffda91;
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
+            box-shadow: 0 8px 28px rgba(214, 165, 82, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-menu:focus-visible {
+            outline: 2px solid #e6bd75;
+            outline-offset: 3px;
         }
 
         .btn-menu svg {
@@ -179,9 +273,45 @@
             color: var(--text-secondary);
             letter-spacing: 0.03em;
         }
+
+        @media (max-width: 560px) {
+            body {
+                padding-top: 1rem;
+            }
+
+            .site-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .top-nav {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0;
+            }
+
+            .top-nav a {
+                padding: 0.6rem 0.55rem;
+                font-size: 0.8rem;
+            }
+        }
     </style>
 </head>
 <body>
+    <header class="site-header">
+        <a href="/" class="brand" aria-label="Harzen M, Beranda">
+            <span class="brand-mark" aria-hidden="true">HM</span>
+            <span>Harzen M</span>
+        </a>
+        <nav class="top-nav" aria-label="Navigasi utama">
+            <a href="/" aria-current="page">Beranda</a>
+            <a href="/cv.html">Profil &amp; CV</a>
+            <a href="/galeri.html">Galeri</a>
+            <a href="/menu/">Aplikasi</a>
+        </nav>
+    </header>
+
     <main class="welcome-container">
         <span class="brand-label">Selamat Datang</span>
         <h1>Portofolio & Aplikasi Web.</h1>
