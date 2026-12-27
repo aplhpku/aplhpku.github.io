@@ -148,7 +148,7 @@ html {
 .brand-group {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 1.65rem;
 }
 
 .header-email {
