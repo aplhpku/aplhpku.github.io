@@ -141,10 +141,53 @@
         }
 
         .top-nav a:hover,
-        .top-nav a[aria-current="page"] {
+        .top-nav a[aria-current="page"],
+        .nav-dropdown > summary:hover,
+        .nav-dropdown[open] > summary {
             border-color: var(--border-color);
             background: rgba(255, 255, 255, 0.04);
             color: var(--accent);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown > summary {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            list-style: none;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-dropdown > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 0.35rem);
+            right: 0;
+            min-width: 10rem;
+            padding: 0.35rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            text-align: left;
+            z-index: 2;
+        }
+
+        .top-nav .dropdown-menu a {
+            display: block;
+            padding: 0.65rem 0.75rem;
+            border-radius: 6px;
+            white-space: nowrap;
         }
 
         .wrapper {
@@ -387,7 +430,8 @@
                 gap: 0;
             }
 
-            .top-nav a {
+            .top-nav a,
+            .nav-dropdown > summary {
                 padding: 0.6rem 0.55rem;
                 font-size: 0.8rem;
             }
@@ -418,7 +462,12 @@
             <a href="/">Beranda</a>
             <a href="/cv/index.html" aria-current="page">Profil &amp; CV</a>
             <a href="/menu/index.html">Galeri</a>
-            <a href="https://app.harzenm.com">Aplikasi</a>
+            <details class="nav-dropdown">
+                <summary>Aplikasi</summary>
+                <div class="dropdown-menu">
+                    <a href="https://app.harzenm.com">BQ to DL</a>
+                </div>
+            </details>
         </nav>
     </header>
 
