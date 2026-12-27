@@ -228,6 +228,11 @@
             gap: 20px;
         }
 
+        .profile-header > div {
+            width: 100%;
+            min-width: 0;
+        }
+
         .role-badge {
             display: inline-block;
             background: rgba(214, 165, 82, 0.1);
@@ -252,8 +257,13 @@
 
         .bio {
             color: var(--text-secondary);
-            max-width: 560px;
+            width: 100%;
+            max-width: 100%;
             font-size: 0.98rem;
+            line-height: 1.7;
+            margin: 0;
+            overflow-wrap: anywhere;
+            word-break: normal;
         }
 
         .btn-contact {
@@ -414,6 +424,11 @@
         @media (max-width: 640px) {
             .section-card { padding: 26px 20px; }
             h1 { font-size: 1.85rem; }
+            .bio {
+                max-width: 100%;
+                font-size: clamp(0.82rem, 3.5vw, 0.92rem);
+                line-height: 1.55;
+            }
             .portfolio-grid { grid-template-columns: 1fr; }
         }
 
@@ -456,11 +471,11 @@
                 <path d="M15 12H24V27H32L27 35H24V52H15V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
                 <path d="M40 12H49V52H40V37H32L37 29H40V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
             </svg>
-            <span>Harzen M</span>
+            <span>Harzen</span>
         </a>
         <nav class="top-nav" aria-label="Navigasi utama">
             <a href="/">Beranda</a>
-            <a href="/cv/index.html" aria-current="page">Profil &amp; CV</a>
+            <a href="/cv/index.html" aria-current="page">Profil</a>
             <a href="/menu/index.html">Galeri</a>
             <details class="nav-dropdown">
                 <summary>Aplikasi</summary>
@@ -483,12 +498,6 @@
                         On going Sistem Informasi.
                     </p>
                 </div>
-                <a href="https://www.linkedin.com/in/harzen-meirisna-bb8b86a0/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="btn-contact">
-                    Hubungi Saya
-                </a>
             </div>
         </section>
 
@@ -539,23 +548,6 @@
                 <span class="skill-tag">PC troubleshooting, Hardware & Software</span>
                 <span class="skill-tag">Basic Networking</span>
                 <span class="skill-tag">Studying Sistem Informasi, menunjang bisnis dengan teknologi</span>
-            </div>
-        </section>
-
-        <!-- Bagian 4: Portfolio Karya -->
-        <section class="section-card">
-            <h2>Portfolio & Proyek Pilihan</h2>
-            <div class="portfolio-grid">
-                <div class="project-card">
-                    <span class="project-tag">Web Platform</span>
-                    <h3>Portal Harzen Web Apps</h3>
-                    <p>Platform terpusat berisi berbagai alat bantu digital berbasis browser dengan antarmuka modern berkecepatan tinggi.</p>
-                </div>
-                <div class="project-card">
-                    <span class="project-tag">Segera Hadir</span>
-                    <h3>Proyek Aplikasi Berikutnya</h3>
-                    <p>Ruang khusus untuk menampilkan studi kasus dan aplikasi web fungsional yang sedang dalam tahap pengembangan.</p>
-                </div>
             </div>
         </section>
 
