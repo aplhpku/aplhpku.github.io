@@ -1,25 +1,4 @@
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harzen M — Portfolio, CV &amp; Aplikasi Web Online</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-
-    <!-- UBAH BARIS INI dengan URL CSS Anda -->
-    <link rel="stylesheet" href="/site-layout.css">
-
-    <style>
-        /* ... kode CSS halaman Anda tetap di sini ... */
-    </style>
-</head>
-<body>
-
-    <div data-site-header></div>
-
-    <main class="page-content">
-        <!-- ... konten halaman Anda tetap di sini ... -->
-        <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <!-- Google tag (gtag.js) -->
@@ -59,7 +38,7 @@
     <!-- Pemanggil Font Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght,wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -85,8 +64,8 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            align-items: center;
-            padding: 0 clamp(1.25rem, 5vw, 4rem) 2rem;
+            align-items: stretch;
+            padding: 0 0 2rem;
             text-align: center;
             position: relative;
             overflow-x: hidden;
@@ -109,8 +88,17 @@
             z-index: 0;
         }
 
+        /* Jarak tepi mengikuti halaman Galeri */
+        .page-content {
+            width: 100%;
+            max-width: 100%;
+            margin-inline: 0;
+            padding-inline: clamp(1.25rem, 5vw, 4rem);
+            box-sizing: border-box;
+        }
+
         .portal-grid {
-            margin: auto 0;
+            margin-block: auto;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.25rem;
@@ -281,10 +269,3 @@
     <div data-site-footer></div>
 </body>
 </html>
-    </main>
-
-    <div data-site-footer></div>
-
-    <!-- UBAH BARIS INI dengan URL JS Anda -->
-    <script src="/site-layout.js" defer></script>
-</body>
