@@ -2,38 +2,27 @@
 <html lang="id">
 <head>
     <!-- Google Tag Manager / Analytics Anda -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-38X6TJYMZT"></script>
+    <script async src="https://googletagmanager.com"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-38X6TJYMZT');
     </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio & CV</title>
-    <meta name="description" content="Situs resmi Harzen M. Temukan portofolio, CV profesional, serta kumpulan aplikasi web praktis untuk mempermudah aktivitas harian Anda.">
-    <meta name="keywords" content="Harzen M, Portfolio, CV, Aplikasi Web Online, Web Apps Indonesia, Solusi Digital">
-    <meta name="author" content="Harzen M">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://harzenm.com/">
-
-    <!-- Pratinjau Saat Dibagikan ke WhatsApp & Media Sosial -->
-    <meta property="og:site_name" content="Harzen M">
-    <meta property="og:title" content="Harzen M — Portfolio & Web Apps">
-    <meta property="og:description" content="Situs aplikasi web praktis untuk mempermudah aktivitas harian dan portofolio digital Harzen M.">
-    <meta property="og:url" content="https://harzenm.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="id_ID">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #070709;
-            --bg-card: rgba(20, 20, 24, 0.78);
-            --accent: #ff6b00;
-            --accent-hover: #ff852b;
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1aa;
+            --bg-main: #0b0c0f;
+            --bg-card: rgba(25, 27, 32, 0.9);
+            --accent: #d6a552;
+            --accent-hover: #e6bd75;
+            --text-primary: #f4f4f5;
+            --text-secondary: #858b96;
             --border-color: rgba(255, 255, 255, 0.08);
         }
 
@@ -44,24 +33,23 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-primary);
             min-height: 100vh;
-            padding: 32px 20px 60px;
+            padding: 0 0 60px;
             line-height: 1.6;
             position: relative;
             overflow-x: hidden;
         }
 
-        /* Latar Belakang Grid & Glow */
         .bg-grid {
             position: fixed;
             inset: 0;
             background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 80px 80px;
             mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
             -webkit-mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
             z-index: -2;
@@ -74,57 +62,94 @@
             width: 500px;
             height: 500px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(214, 165, 82, 0.09) 0%, transparent 70%);
             filter: blur(60px);
             z-index: -1;
             pointer-events: none;
         }
 
-        .wrapper {
-            max-width: 860px;
-            margin: 0 auto;
-        }
-
-        /* Navigasi Atas */
-        .top-nav {
+        .site-header {
+            width: 100vw;
+            margin: 0 0 2rem calc(50% - 50vw);
+            padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 32px;
+            justify-content: space-between;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
         }
 
-        .btn-back {
+        .site-header::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(214, 165, 82, 0.22) 16%,
+                rgba(214, 165, 82, 0.78) 50%,
+                rgba(214, 165, 82, 0.22) 84%,
+                transparent
+            );
+            box-shadow: 0 0 8px rgba(214, 165, 82, 0.16);
+        }
+
+        .brand {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 0.7rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            border: 1px solid rgba(214, 165, 82, 0.5);
+            border-radius: 8px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: -0.08em;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .top-nav a {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
             color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            padding: 10px 18px;
-            border-radius: 10px;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .top-nav a:hover,
+        .top-nav a[aria-current="page"] {
+            border-color: var(--border-color);
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-color);
-            transition: all 0.25s ease;
-        }
-
-        .btn-back:hover {
-            color: var(--text-primary);
-            border-color: var(--accent);
-            background: rgba(255, 107, 0, 0.1);
-            transform: translateX(-3px);
-        }
-
-        .btn-gallery {
             color: var(--accent);
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 700;
-            transition: color 0.2s ease;
         }
 
-        .btn-gallery:hover {
-            color: var(--accent-hover);
+        .wrapper {
+            max-width: 860px;
+            width: calc(100% - 2.5rem);
+            margin: 0 auto;
         }
 
         /* Kartu Bagian */
@@ -161,9 +186,9 @@
 
         .role-badge {
             display: inline-block;
-            background: rgba(255, 107, 0, 0.12);
+            background: rgba(214, 165, 82, 0.1);
             color: var(--accent);
-            border: 1px solid rgba(255, 107, 0, 0.3);
+            border: 1px solid rgba(214, 165, 82, 0.3);
             padding: 5px 14px;
             border-radius: 50px;
             font-size: 12px;
@@ -188,19 +213,29 @@
         }
 
         .btn-contact {
-            background: linear-gradient(135deg, #ff6b00 0%, #e65100 100%);
-            color: #fff;
+            border: 1px solid rgba(214, 165, 82, 0.78);
+            background: linear-gradient(135deg, rgba(214, 165, 82, 0.2), rgba(214, 165, 82, 0.08));
+            color: #f0c36e;
             text-decoration: none;
             font-weight: 700;
             font-size: 0.92rem;
             padding: 13px 24px;
             border-radius: 10px;
-            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
-            transition: transform 0.2s ease;
+            box-shadow: 0 0 26px rgba(214, 165, 82, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .btn-contact:hover {
+            border-color: #e6bd75;
+            background: linear-gradient(135deg, rgba(214, 165, 82, 0.3), rgba(214, 165, 82, 0.13));
+            color: #ffda91;
             transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(214, 165, 82, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-contact:focus-visible {
+            outline: 2px solid #e6bd75;
+            outline-offset: 3px;
         }
 
         /* Judul Sub-bagian */
@@ -216,13 +251,13 @@
             content: '';
             width: 4px;
             height: 20px;
-            background: var(--accent);
+            background: linear-gradient(180deg, #e6bd75, var(--accent));
             border-radius: 4px;
         }
 
         /* Timeline Pengalaman */
         .timeline-item {
-            border-left: 2px solid rgba(255, 107, 0, 0.35);
+            border-left: 2px solid rgba(214, 165, 82, 0.35);
             padding-left: 20px;
             margin-bottom: 24px;
             position: relative;
@@ -303,8 +338,8 @@
 
         .project-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(255, 107, 0, 0.45);
-            background: rgba(255, 107, 0, 0.04);
+            border-color: rgba(214, 165, 82, 0.45);
+            background: rgba(214, 165, 82, 0.04);
         }
 
         .project-tag {
@@ -329,13 +364,32 @@
             text-align: center;
             margin-top: 32px;
             font-size: 0.85rem;
-            color: #52525b;
+            color: var(--text-secondary);
         }
 
         @media (max-width: 640px) {
             .section-card { padding: 26px 20px; }
             h1 { font-size: 1.85rem; }
             .portfolio-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .site-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .top-nav {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0;
+            }
+
+            .top-nav a {
+                padding: 0.6rem 0.55rem;
+                font-size: 0.8rem;
+            }
         }
     </style>
 </head>
@@ -344,12 +398,20 @@
     <div class="bg-grid"></div>
     <div class="ambient-orb"></div>
 
-    <div class="wrapper">
-        <nav class="top-nav">
-            <a href="/" class="btn-back">&larr; Kembali ke Beranda</a>
-            <a href="/proyek/galeri.html" class="btn-gallery">Lihat Galeri Proyek &rarr;</a>
+    <header class="site-header">
+        <a href="/" class="brand" aria-label="Harzen M, Beranda">
+            <span class="brand-mark" aria-hidden="true">HM</span>
+            <span>Harzen M</span>
+        </a>
+        <nav class="top-nav" aria-label="Navigasi utama">
+            <a href="/">Beranda</a>
+            <a href="/cv.html" aria-current="page">Profil &amp; CV</a>
+            <a href="/galeri.html">Galeri</a>
+            <a href="/menu/">Aplikasi</a>
         </nav>
+    </header>
 
+    <main class="wrapper">
         <!-- Bagian 1: Ringkasan Profil -->
         <section class="section-card">
             <div class="profile-header">
@@ -362,7 +424,7 @@
                         On going Sistem Informasi.
                     </p>
                 </div>
-                <a href="https://www.linkedin.com/posts/harzen-m-bb8b86a0_share-7437104814699999232-wljI/" 
+                <a href="https://www.linkedin.com/in/harzen-meirisna-bb8b86a0/" 
                    target="_blank" 
                    rel="noopener noreferrer" 
                    class="btn-contact">
@@ -441,7 +503,7 @@
         <footer>
             &copy; 2026 Harzen &bull; harzenm.com
         </footer>
-    </div>
+    </main>
 
 </body>
 </html>
