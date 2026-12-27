@@ -132,15 +132,9 @@
         }
 
         .brand-mark {
-            display: grid;
-            place-items: center;
+            display: block;
             width: 2rem;
             height: 2rem;
-            border: 1px solid rgba(214, 165, 82, 0.5);
-            border-radius: 8px;
-            color: var(--accent);
-            font-size: 0.8rem;
-            letter-spacing: -0.08em;
         }
 
         .top-nav {
@@ -307,7 +301,17 @@
 <body>
     <header class="site-header">
         <a href="/" class="brand" aria-label="Harzen M, Beranda">
-            <span class="brand-mark" aria-hidden="true">HM</span>
+            <svg class="brand-mark" aria-hidden="true" width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="harzenGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F6D38A"/>
+                        <stop offset="50%" stop-color="#D4A359"/>
+                        <stop offset="100%" stop-color="#9A6F30"/>
+                    </linearGradient>
+                </defs>
+                <path d="M15 12H24V27H32L27 35H24V52H15V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
+                <path d="M40 12H49V52H40V37H32L37 29H40V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
+            </svg>
             <span>Harzen M</span>
         </a>
         <nav class="top-nav" aria-label="Navigasi utama">
