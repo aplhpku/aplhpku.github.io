@@ -38,7 +38,7 @@
                 <details class="nav-dropdown">
                     <summary>Aplikasi</summary>
                     <div class="dropdown-menu">
-                        <a href="https://harzenm.com">BQ to DL</a>
+                        <a href="https://app.harzenm.com">BQ to DL</a>
                     </div>
                 </details>
             </nav>
