@@ -17,20 +17,28 @@
 
     headerSlot.outerHTML = `
         <header class="site-header">
-            <a href="/" class="brand" aria-label="Harzen M, Beranda">
-                <svg class="brand-mark" aria-hidden="true" width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
-                    <defs>
-                        <linearGradient id="harzenGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#F6D38A"/>
-                            <stop offset="50%" stop-color="#D4A359"/>
-                            <stop offset="100%" stop-color="#9A6F30"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M15 12H24V27H32L27 35H24V52H15V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
-                    <path d="M40 12H49V52H40V37H32L37 29H40V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
-                </svg>
-                <span>Harzen</span>
-            </a>
+            <div class="brand-group">
+                <a href="/" class="brand" aria-label="Harzen M, Beranda">
+                    <svg class="brand-mark" aria-hidden="true" width="312" height="312" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+                        <defs>
+                            <linearGradient id="harzenGold" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f6d38a"/>
+                                <stop offset="50%" stop-color="#d4a359"/>
+                                <stop offset="100%" stop-color="#946f30"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M15 12H24V27H32L27 35H24V52H15V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
+                        <path d="M40 12H49V52H40V37H32L37 29H40V12Z" stroke="url(#harzenGold)" stroke-width="2.2" stroke-linejoin="miter"/>
+                    </svg>
+                    <span>Harzen</span>
+                </a>
+                <a href="mailto:saya@harzenm.com" class="header-email" title="Kirim Email ke Harzen" aria-label="Kirim Email ke Harzen">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="url(#harzenGold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                </a>
+            </div>
             <nav class="top-nav" aria-label="Navigasi utama">
                 <a href="/"${active("home")}>Beranda</a>
                 <a href="/cv/index.html"${active("profile")}>Profil</a>
