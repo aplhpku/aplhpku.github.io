@@ -6,15 +6,12 @@
         throw new Error("Site header and footer placeholders are required.");
     }
 
-    // Perbaikan: kenali juga alamat tanpa index.html
-const page = path.replace(/\/index\.html$|\.html$/, "");
-const currentPage = page.endsWith("/cv")
-    ? "profile"
-    : page.endsWith("/menu") || page.endsWith("/galeri")
-        ? "gallery"
-        : page === "" || page === "/"
-            ? "home"
-            : "";
+    const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+    const currentPage = path.endsWith("/cv.html") || path.endsWith("/cv/index.html")
+        ? "profile"
+        : path.endsWith("/galeri.html") || path.endsWith("/menu/index.html")
+            ? "gallery"
+            : "home";
 
     const active = (page) => currentPage === page ? ' aria-current="page"' : "";
 
