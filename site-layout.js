@@ -7,11 +7,14 @@
     }
 
     const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
-    const currentPage = path.endsWith("/cv.html") || path.endsWith("/cv/index.html")
+    const page = path.replace(/\/index\.html$|\.html$/, "");
+    const currentPage = page.endsWith("/cv")
         ? "profile"
-        : path.endsWith("/galeri.html") || path.endsWith("/menu/index.html")
+        : page.endsWith("/menu") || page.endsWith("/galeri")
             ? "gallery"
-            : "home";
+            : page === "" || page === "/"
+                ? "home"
+                : "";
 
     const active = (page) => currentPage === page ? ' aria-current="page"' : "";
 
