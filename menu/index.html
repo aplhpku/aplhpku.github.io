@@ -19,7 +19,7 @@
     <meta name="keywords" content="Harzen Meirisna, Harzen M, Galeri Interior, Furniture, Portfolio, Desain Interior">
     <meta name="author" content="Harzen Meirisna">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://harzenm.com">
+    <link rel="canonical" href="https://harzenm.com/menu/index.html">
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.png" type="image/png" sizes="144x144">
@@ -27,22 +27,23 @@
 
     <!-- Pratinjau WhatsApp & Media Sosial -->
     <meta property="og:site_name" content="Harzen M">
-    <meta property="og:title" content="Harzen M — Portfolio & Web Apps">
-    <meta property="og:description" content="Ruang digital Harzen: portfolio dan kumpulan aplikasi web.">
-    <meta property="og:url" content="https://harzenm.com">
-    <meta property="og:image" content="https://harzenm.com">
+    <meta property="og:title" content="Galeri — Harzen M">
+    <meta property="og:description" content="Galeri contoh proyek interior dan furniture Harzen M.">
+    <meta property="og:url" content="https://harzenm.com/menu/index.html">
+    <meta property="og:image" content="https://harzenm.com/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
 
     <!-- Font Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Layout Header & Footer Utama -->
     <link rel="stylesheet" href="/site-layout.css">
 
     <style>
+        /* ===== DASAR ===== */
         :root {
             --bg-main: #0b0c0f;
             --bg-card: rgba(25, 27, 32, 0.9);
@@ -69,6 +70,7 @@
             line-height: 1.6;
         }
 
+        /* ===== LATAR ===== */
         .bg-grid {
             position: fixed;
             inset: 0;
@@ -77,8 +79,8 @@
                 linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
             background-size: 80px 80px;
-            mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
             -webkit-mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
+            mask-image: radial-gradient(circle at top center, black 50%, transparent 95%);
         }
 
         .ambient-orb {
@@ -94,17 +96,13 @@
             pointer-events: none;
         }
 
-        /* Satu lapis container sejajar presisi dengan tepi Header */
+        /* ===== KONTEN ===== */
         .page-content {
             width: 100%;
-            max-width: 100%;
-            margin-inline: 0;
             padding-inline: clamp(1.25rem, 5vw, 4rem);
-            box-sizing: border-box;
         }
 
         .intro {
-            width: 100%;
             margin-bottom: 36px;
             text-align: center;
         }
@@ -118,17 +116,12 @@
         .gallery {
             display: grid;
             gap: 20px;
-            width: 100%;
         }
 
+        /* ===== GALERI BERJALAN ===== */
         .marquee {
-            width: 100%;
-            max-width: 100%;
-            margin-inline: 0;
             padding: 4px 0 12px;
             overflow: hidden;
-            mask-image: none;
-            -webkit-mask-image: none;
         }
 
         .marquee-track {
@@ -142,6 +135,16 @@
             animation-duration: 25s;
         }
 
+        @keyframes scroll-left {
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes scroll-right {
+            from { transform: translateX(-50%); }
+            to   { transform: translateX(0); }
+        }
+
+        /* ===== KARTU PROYEK ===== */
         .project-card {
             position: relative;
             flex: 0 0 clamp(260px, 34vw, 390px);
@@ -167,10 +170,10 @@
         }
 
         .project-card::after {
+            content: '';
             position: absolute;
             inset: 30% 0 0;
             background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
-            content: '';
             pointer-events: none;
         }
 
@@ -204,20 +207,40 @@
             text-align: center;
         }
 
-        @keyframes scroll-left {
-            to { transform: translateX(-50%); }
+        /* ===== MULAI SISIPAN ANIMASI ===== */
+
+        /* 1. Fade in + geser naik saat halaman dibuka */
+        .page-content {
+            animation: fadeIn 0.9s ease-out;
         }
 
-        @keyframes scroll-right {
-            from { transform: translateX(-50%); }
-            to { transform: translateX(0); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
+        /* 2. Kartu terangkat saat hover (hanya perangkat dengan mouse) */
+        .project-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @media (hover: hover) {
+            .project-card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(214, 165, 82, 0.58);
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 26px rgba(214, 165, 82, 0.1);
+            }
+        }
+
+        /* ===== SELESAI SISIPAN ANIMASI ===== */
+
+        /* ===== TAMPILAN HP ===== */
         @media (max-width: 600px) {
             .intro { margin-bottom: 28px; }
             .project-card { flex-basis: 78vw; height: 220px; margin-right: 12px; }
         }
 
+        /* ===== PENGGUNA YANG MENGURANGI GERAKAN ===== */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -248,6 +271,7 @@
         </header>
 
         <section class="gallery" aria-label="Foto contoh proyek interior">
+            <!-- Baris 1: bergerak ke kiri. Kartu salinan wajib ada agar putaran mulus -->
             <div class="marquee">
                 <div class="marquee-track">
                     <article class="project-card">
@@ -262,21 +286,24 @@
                         <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Ruang interior dengan material dan finishing kayu" loading="lazy">
                         <div class="project-caption"><span>Desain Interior</span><h2>Detail Material &amp; Finishing</h2></div>
                     </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Ruang keluarga dengan desain interior modern" loading="lazy">
+
+                    <!-- Salinan baris 1 -->
+                    <article class="project-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
                         <div class="project-caption"><span>Interior Hunian</span><h2>Ruang Keluarga Modern</h2></div>
                     </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Interior rumah modern dengan pencahayaan alami" loading="lazy">
+                    <article class="project-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
                         <div class="project-caption"><span>Interior Hunian</span><h2>Hunian Minimalis</h2></div>
                     </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Ruang interior dengan material dan finishing kayu" loading="lazy">
+                    <article class="project-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
                         <div class="project-caption"><span>Desain Interior</span><h2>Detail Material &amp; Finishing</h2></div>
                     </article>
                 </div>
             </div>
 
+            <!-- Baris 2: bergerak ke kanan -->
             <div class="marquee marquee--reverse">
                 <div class="marquee-track">
                     <article class="project-card">
@@ -291,23 +318,25 @@
                         <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Interior hunian dengan tata ruang terbuka" loading="lazy">
                         <div class="project-caption"><span>Desain Interior</span><h2>Tata Ruang Terbuka</h2></div>
                     </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Desain ruang makan dengan meja dan kursi modern" loading="lazy">
+
+                    <!-- Salinan baris 2 -->
+                    <article class="project-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
                         <div class="project-caption"><span>Furniture</span><h2>Ruang Makan</h2></div>
                     </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Dapur modern dengan kabinet dan countertop" loading="lazy">
+                    <article class="project-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
                         <div class="project-caption"><span>Furniture</span><h2>Kitchen Set</h2></div>
                     </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Interior hunian dengan tata ruang terbuka" loading="lazy">
+                    <article class="project-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
                         <div class="project-caption"><span>Desain Interior</span><h2>Tata Ruang Terbuka</h2></div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <p class="note">Foto di halaman ini adalah gambar contoh dari Unsplash. Akan di ubah kemudian untuk menampilkan karya asli.</p>
+        <p class="note">Foto di halaman ini adalah gambar contoh dari Unsplash. Akan diubah kemudian untuk menampilkan karya asli.</p>
     </main>
 
     <!-- Footer Otomatis -->
