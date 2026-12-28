@@ -1,16 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harzen — Profil</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-
-    <!-- Panggil CSS Header & Footer Anda (sesuaikan URL/path jika memakai CDN GitHub) -->
-    <link rel="stylesheet" href="/site-layout.css">
-    
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-38X6TJYMZT"></script>
     <script>
@@ -24,12 +14,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO & Kata Kunci -->
-    <title>Galeri — Harzen M</title>
-    <meta name="description" content="Galeri contoh proyek interior dan furniture Harzen Meirisna (Harzen M).">
-    <meta name="keywords" content="Harzen Meirisna, Harzen M, Galeri Interior, Furniture, Portfolio, Desain Interior">
+    <title>Profil — Harzen M</title>
+    <meta name="description" content="Profil, pengalaman kerja, dan keahlian Harzen Meirisna (Harzen M), Engineering Drafter interior dan furniture.">
+    <meta name="keywords" content="Harzen Meirisna, Harzen M, Profil, CV, Engineering Drafter, Desain Interior, Furniture">
     <meta name="author" content="Harzen Meirisna">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://harzenm.com">
+    <link rel="canonical" href="https://harzenm.com/cv/index.html">
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.png" type="image/png" sizes="144x144">
@@ -37,19 +27,23 @@
 
     <!-- Pratinjau WhatsApp & Media Sosial -->
     <meta property="og:site_name" content="Harzen M">
-    <meta property="og:title" content="Harzen M — Portfolio & Web Apps">
-    <meta property="og:description" content="Ruang digital Harzen: portfolio dan kumpulan aplikasi web.">
-    <meta property="og:url" content="https://harzenm.com">
-    <meta property="og:image" content="https://harzenm.com">
+    <meta property="og:title" content="Profil — Harzen M">
+    <meta property="og:description" content="Profil, pengalaman kerja, dan keahlian Harzen M.">
+    <meta property="og:url" content="https://harzenm.com/cv/index.html">
+    <meta property="og:image" content="https://harzenm.com/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
 
-    <!-- Font Plus Jakarta Sans -->
+    <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Header & Footer -->
+    <link rel="stylesheet" href="/site-layout.css">
+
     <style>
+        /* ===== DASAR ===== */
         :root {
             --bg-canvas: #0f1115;
             --grid-line: rgba(255, 255, 255, 0.045);
@@ -62,6 +56,7 @@
             --text-primary: #f1f3f5;
             --text-secondary: #8f96a3;
             --text-muted: #5c6370;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         * {
@@ -80,7 +75,7 @@
             background-size: 140px 140px;
             background-position: center center;
             color: var(--text-primary);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             padding: 0 1.25rem 3rem;
             position: relative;
             overflow-x: hidden;
@@ -106,7 +101,7 @@
             gap: 1.75rem;
         }
 
-        /* Kartu Utama Kaca Gelap dengan Kilau Emas di Atas */
+        /* ===== KARTU ===== */
         .harzen-panel {
             position: relative;
             background: var(--card-bg);
@@ -131,9 +126,9 @@
             border-radius: 999px;
         }
 
-        /* Bagian Hero Profil */
+        /* ===== HERO PROFIL ===== */
         .profile-eyebrow {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 600;
             letter-spacing: 0.08em;
@@ -146,7 +141,6 @@
             font-size: clamp(1.65rem, 3vw, 2.1rem);
             font-weight: 700;
             letter-spacing: -0.02em;
-            color: var(--text-primary);
             margin-bottom: 0.75rem;
         }
 
@@ -163,7 +157,6 @@
             gap: 0.75rem;
             font-size: 1.05rem;
             font-weight: 600;
-            color: var(--text-primary);
             margin-bottom: 1.5rem;
             padding-bottom: 0.85rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -178,7 +171,7 @@
             box-shadow: 0 0 10px var(--gold-glow);
         }
 
-        /* Timeline Pengalaman & Perjalanan */
+        /* ===== TIMELINE ===== */
         .timeline-list {
             position: relative;
             display: flex;
@@ -230,7 +223,7 @@
 
         .timeline-period {
             display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 500;
             color: var(--gold-bright);
@@ -244,7 +237,6 @@
         .timeline-role {
             font-size: 1rem;
             font-weight: 600;
-            color: var(--text-primary);
             margin-bottom: 0.2rem;
         }
 
@@ -261,7 +253,7 @@
             color: var(--text-secondary);
         }
 
-        /* Grid / Pil Keahlian & Kompetensi */
+        /* ===== KEAHLIAN ===== */
         .skills-grid {
             display: flex;
             flex-wrap: wrap;
@@ -278,13 +270,12 @@
             border-radius: 8px;
             font-size: 0.82rem;
             font-weight: 500;
-            color: var(--text-primary);
             transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
 
         .skill-pill::before {
             content: '+';
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--font-mono);
             font-size: 0.78rem;
             color: var(--gold-main);
         }
@@ -295,43 +286,48 @@
             color: var(--gold-bright);
         }
 
+        /* ===== MULAI SISIPAN ANIMASI ===== */
+
+        /* 1. Fade in + geser naik saat halaman dibuka */
+        .page-content {
+            animation: fadeIn 0.9s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Kartu terangkat saat hover (hanya perangkat dengan mouse) */
+        .harzen-panel {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @media (hover: hover) {
+            .harzen-panel:hover {
+                transform: translateY(-4px);
+                border-color: rgba(214, 165, 82, 0.58);
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 26px rgba(214, 165, 82, 0.1);
+            }
+        }
+
+        /* ===== SELESAI SISIPAN ANIMASI ===== */
+
+        /* ===== TAMPILAN HP ===== */
         @media (max-width: 720px) {
+            body {
+                padding-inline: 0;
+            }
+
+            .page-content {
+                max-width: 100%;
+                padding-inline: 0.75rem;
+            }
+
             .harzen-panel {
                 padding: 1.5rem 1.25rem;
             }
         }
-        /* Penuh ke tepi khusus layar HP (<= 720px), tampilan laptop tetap utuh */
-@media (max-width: 720px) {
-    html,
-    body {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        margin: 0 !important;
-        overflow-x: hidden;
-    }
-
-    .page-content {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-inline: 0 !important;
-        padding-inline: 0.75rem !important; /* Ganti menjadi 0 jika ingin kartu benar-benar menempel 0px ke kaca HP */
-        box-sizing: border-box;
-    }
-
-    /* Paksa semua kotak grup di dalam .page-content melebar 100% */
-    .page-content > *,
-    .page-content section,
-    .page-content article,
-    .page-content div {
-        max-width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        box-sizing: border-box;
-    }
-}
-
     </style>
 </head>
 <body>
@@ -366,18 +362,18 @@
                     <span class="timeline-period">Des 2015 — Sep 2016</span>
                     <h3 class="timeline-role">Interior Designer</h3>
                     <div class="timeline-company">PT JIP</div>
-                    <p class="timeline-desc">Mendesign, mencari supplier, site survey &amp; mewujudkan kemauan klien.</p>
+                    <p class="timeline-desc">Mendesain, mencari supplier, site survey &amp; mewujudkan kemauan klien.</p>
                 </article>
 
                 <article class="timeline-item">
-                    <span class="timeline-period">Agus 2015 — Des 2015</span>
+                    <span class="timeline-period">Agu 2015 — Des 2015</span>
                     <h3 class="timeline-role">Interior Designer</h3>
                     <div class="timeline-company">Heinrich Kitchen</div>
-                    <p class="timeline-desc">Mendesign, mencari supplier, site survey &amp; mewujudkan kemauan klien.</p>
+                    <p class="timeline-desc">Mendesain, mencari supplier, site survey &amp; mewujudkan kemauan klien.</p>
                 </article>
 
                 <article class="timeline-item">
-                    <span class="timeline-period">Sep 2014 — Agus 2015</span>
+                    <span class="timeline-period">Sep 2014 — Agu 2015</span>
                     <h3 class="timeline-role">Drafter</h3>
                     <div class="timeline-company">PT PiEE Internasional</div>
                     <p class="timeline-desc">Membuat gambar kerja, merancang konstruksi.</p>
@@ -386,7 +382,7 @@
                 <article class="timeline-item">
                     <span class="timeline-period">Sep 2000 — Sep 2014</span>
                     <h3 class="timeline-role">Produksi &amp; Drafter</h3>
-                    <div class="timeline-company">PT Harfit International</div>
+                    <div class="timeline-company">PT. Harfit International</div>
                     <p class="timeline-desc">Helper &amp; basic drafter dengan meja gambar.</p>
                 </article>
             </div>
@@ -413,7 +409,7 @@
     <!-- Footer otomatis dari site-layout.js -->
     <div data-site-footer></div>
 
-    <!-- Panggil JS Header & Footer Anda (sesuaikan URL/path jika memakai CDN GitHub) -->
+    <!-- JS Header & Footer -->
     <script src="/site-layout.js" defer></script>
 </body>
 </html>
