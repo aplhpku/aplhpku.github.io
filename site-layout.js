@@ -9,7 +9,7 @@
     const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
     const page = path.replace(/\/index\.html$|\.html$/, "");
     const currentPage = page.endsWith("/cv")
-        ? "profile"
+        ? "bio"
         : page.endsWith("/menu") || page.endsWith("/galeri")
             ? "gallery"
             : page === "" || page === "/"
@@ -44,7 +44,7 @@
             </div>
             <nav class="top-nav" aria-label="Navigasi utama">
                 <a href="/"${active("home")}>Beranda</a>
-                <a href="/cv/index.html"${active("profile")}>Profil</a>
+                <a href="/cv/index.html"${active("bio")}>Bio</a>
                 <a href="/menu/index.html"${active("gallery")}>Galeri</a>
                 <details class="nav-dropdown">
                     <summary>Aplikasi</summary>
