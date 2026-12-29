@@ -8,7 +8,7 @@
 
     const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
     const page = path.replace(/\/index\.html$|\.html$/, "");
-    const currentPage = page.endsWith("/cv")
+    const currentPage = page.endsWith("/cv") || page.endsWith("/bio")
         ? "bio"
         : page.endsWith("/menu") || page.endsWith("/galeri")
             ? "gallery"
@@ -17,9 +17,18 @@
                 : "";
 
     const active = (page) => currentPage === page ? ' aria-current="page"' : "";
+    const hasBreadcrumb = currentPage === "bio" || currentPage === "gallery";
+    const breadcrumb = hasBreadcrumb
+        ? `<nav class="site-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Beranda</a></li>
+                    <li><span aria-current="page">${currentPage === "bio" ? "Bio" : "Galeri"}</span></li>
+                </ol>
+            </nav>`
+        : "";
 
     headerSlot.outerHTML = `
-        <header class="site-header">
+        <header class="site-header${hasBreadcrumb ? " site-header--with-breadcrumb" : ""}">
             <div class="brand-group">
                 <a href="/" class="brand" aria-label="Harzen M, Beranda">
                     <svg class="brand-mark" aria-hidden="true" width="312" height="312" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
@@ -53,7 +62,8 @@
                     </div>
                 </details>
             </nav>
-        </header>`;
+        </header>
+        ${breadcrumb}`;
 
     footerSlot.outerHTML = `
         <footer class="site-footer">
