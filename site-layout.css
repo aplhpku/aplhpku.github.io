@@ -213,4 +213,36 @@ html {
         padding: 0.6rem 0.55rem;
         font-size: 0.8rem;
     }
+
+    /* ===== BREADCRUMB ===== */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: #858b96;
+    margin: 0 0 1.25rem;
+}
+
+.breadcrumb a {
+    color: #d6a552;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+.breadcrumb .sep {
+    color: rgba(255, 255, 255, 0.25);
+    user-select: none;
+}
+
+.breadcrumb .current {
+    color: #f4f4f5;
+    font-weight: 500;
+}
 }
