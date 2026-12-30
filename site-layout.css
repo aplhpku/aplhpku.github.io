@@ -175,6 +175,11 @@
     font-weight: 600;
 }
 
+body.page-bio .page-content {
+    max-width: none;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
 .site-footer {
     width: 100%;
     max-width: 860px;
@@ -209,6 +214,10 @@
     }
 
     .site-breadcrumb {
+        padding-inline: 1rem;
+    }
+
+    body.page-bio .page-content {
         padding-inline: 1rem;
     }
 
