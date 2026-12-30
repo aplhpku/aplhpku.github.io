@@ -16,7 +16,10 @@
                 ? "home"
                 : "";
 
-    const active = (page) => currentPage === page ? ' aria-current="page"' : "";
+    document.body.classList.toggle("page-bio", currentPage === "bio");
+    document.body.classList.toggle("page-gallery", currentPage === "gallery");
+
+    const active = (targetPage) => currentPage === targetPage ? ' aria-current="page"' : "";
     const hasBreadcrumb = currentPage === "bio" || currentPage === "gallery";
     const breadcrumb = hasBreadcrumb
         ? `<nav class="site-breadcrumb" aria-label="Breadcrumb">
@@ -31,7 +34,7 @@
         <header class="site-header${hasBreadcrumb ? " site-header--with-breadcrumb" : ""}">
             <div class="brand-group">
                 <a href="/" class="brand" aria-label="Harzen M, Beranda">
-                    <svg class="brand-mark" aria-hidden="true" width="312" height="312" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+                    <svg class="brand-mark" aria-hidden="true" width="312" height="312" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="harzenGold" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="#f6d38a"/>
