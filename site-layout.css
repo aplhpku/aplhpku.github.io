@@ -175,12 +175,6 @@
     font-weight: 600;
 }
 
-body.page-bio .site-breadcrumb {
-    max-width: 860px;
-    margin-inline: auto;
-    padding-inline: 0;
-}
-
 .site-footer {
     width: 100%;
     max-width: 860px;
@@ -216,11 +210,6 @@ body.page-bio .site-breadcrumb {
 
     .site-breadcrumb {
         padding-inline: 1rem;
-    }
-
-    body.page-bio .site-breadcrumb {
-        max-width: 100%;
-        padding-inline: 0.75rem;
     }
 
     .site-footer {
