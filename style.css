@@ -179,6 +179,7 @@ body.page-gallery .page-content {
     max-width: none;
     margin: 2rem auto 0;
     padding: 2rem clamp(1.25rem, 5vw, 4rem) 0;
+    border-top: 2px solid #d6a552;
     position: relative;
     z-index: 1;
     color: var(--text-secondary);
