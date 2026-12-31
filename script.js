@@ -9,9 +9,9 @@
     const isFileProtocol = window.location.protocol === "file:";
     const links = isFileProtocol
         ? {
-            home: "./beranda.html",
-            bio: "./bio.html",
-            gallery: "./galery.html"
+            home: "./index.html",
+            bio: "./index.html",
+            gallery: "./index.html"
         }
         : {
             home: "/",
