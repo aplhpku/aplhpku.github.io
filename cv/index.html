@@ -40,7 +40,7 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- CSS Header & Footer -->
-    <link rel="stylesheet" href="/site-layout.css">
+    <link rel="stylesheet" href="./style.css?v=11">
 
     <style>
         /* ===== DASAR ===== */
@@ -76,7 +76,7 @@
             background-position: center center;
             color: var(--text-primary);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            padding: 0 1.25rem 3rem;
+            padding: 0 0 3rem;
             position: relative;
             overflow-x: hidden;
         }
@@ -94,8 +94,9 @@
             position: relative;
             z-index: 1;
             width: 100%;
-            max-width: 860px;
+            max-width: none;
             margin-inline: auto;
+            padding-inline: clamp(1.25rem, 5vw, 4rem);
             display: flex;
             flex-direction: column;
             gap: 1.75rem;
@@ -332,7 +333,7 @@
 </head>
 <body>
 
-    <!-- Header otomatis dari site-layout.js -->
+    <!-- Header otomatis dari script.js -->
     <div data-site-header></div>
 
     <main class="page-content">
@@ -406,10 +407,10 @@
 
     </main>
 
-    <!-- Footer otomatis dari site-layout.js -->
+    <!-- Footer otomatis dari script.js -->
     <div data-site-footer></div>
 
     <!-- JS Header & Footer -->
-    <script src="/site-layout.js" defer></script>
+    <script src="./script.js?v=11" defer></script>
 </body>
 </html>
