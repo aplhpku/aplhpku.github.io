@@ -10,8 +10,8 @@
     const links = isFileProtocol
         ? {
             home: "./index.html",
-            bio: "./index.html",
-            gallery: "./index.html"
+            bio: "./cv/index.html",
+            gallery: "./menu/index.html"
         }
         : {
             home: "/",
