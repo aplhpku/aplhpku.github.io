@@ -6,25 +6,54 @@
         throw new Error("Site header and footer placeholders are required.");
     }
 
+    const isFileProtocol = window.location.protocol === "file:";
+    const links = isFileProtocol
+        ? {
+            home: "./beranda.html",
+            bio: "./bio.html",
+            gallery: "./galery.html"
+        }
+        : {
+            home: "/",
+            bio: "/cv/index.html",
+            gallery: "/menu/index.html"
+        };
+
+    if (isFileProtocol) {
+        const portalLinks = document.querySelectorAll(".portal-card");
+        if (portalLinks[0]) portalLinks[0].href = links.bio;
+        if (portalLinks[1]) portalLinks[1].href = links.gallery;
+    }
+
     const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+    const fileName = path.split("/").pop();
     const page = path.replace(/\/index\.html$|\.html$/, "");
-    const currentPage = page.endsWith("/cv") || page.endsWith("/bio")
-        ? "bio"
-        : page.endsWith("/menu") || page.endsWith("/galeri")
-            ? "gallery"
-            : page === "" || page === "/"
-                ? "home"
-                : "";
+    const currentPage = isFileProtocol
+        ? fileName === "bio.html"
+            ? "bio"
+            : fileName === "galery.html"
+                ? "gallery"
+                : fileName === "beranda.html" || fileName === ""
+                    ? "home"
+                    : ""
+        : page.endsWith("/cv") || page.endsWith("/bio")
+            ? "bio"
+            : page.endsWith("/menu") || page.endsWith("/galeri")
+                ? "gallery"
+                : page === "" || page === "/"
+                    ? "home"
+                    : "";
 
     document.body.classList.toggle("page-bio", currentPage === "bio");
     document.body.classList.toggle("page-gallery", currentPage === "gallery");
+    document.body.classList.toggle("page-home", currentPage === "home");
 
     const active = (targetPage) => currentPage === targetPage ? ' aria-current="page"' : "";
     const hasBreadcrumb = currentPage === "bio" || currentPage === "gallery";
     const breadcrumb = hasBreadcrumb
         ? `<nav class="site-breadcrumb" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="/">Beranda</a></li>
+                    <li><a href="${links.home}">Beranda</a></li>
                     <li><span aria-current="page">${currentPage === "bio" ? "Bio" : "Galeri"}</span></li>
                 </ol>
             </nav>`
@@ -33,7 +62,7 @@
     headerSlot.outerHTML = `
         <header class="site-header${hasBreadcrumb ? " site-header--with-breadcrumb" : ""}">
             <div class="brand-group">
-                <a href="/" class="brand" aria-label="Harzen M, Beranda">
+                <a href="${links.home}" class="brand" aria-label="Harzen M, Beranda">
                     <svg class="brand-mark" aria-hidden="true" width="312" height="312" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="harzenGold" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
@@ -55,9 +84,9 @@
                 </a>
             </div>
             <nav class="top-nav" aria-label="Navigasi utama">
-                <a href="/"${active("home")}>Beranda</a>
-                <a href="/cv/index.html"${active("bio")}>Bio</a>
-                <a href="/menu/index.html"${active("gallery")}>Galeri</a>
+                <a href="${links.home}"${active("home")}>Beranda</a>
+                <a href="${links.bio}"${active("bio")}>Bio</a>
+                <a href="${links.gallery}"${active("gallery")}>Galeri</a>
                 <details class="nav-dropdown">
                     <summary>Aplikasi</summary>
                     <div class="dropdown-menu">
