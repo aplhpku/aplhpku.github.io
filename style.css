@@ -1,7 +1,8 @@
 /* Header, navigasi, breadcrumb, dan footer bersama */
 .site-header {
     width: 100%;
-    margin: 0 0 2rem;
+    max-width: none;
+    margin: 0 auto 2rem;
     padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
     display: flex;
     align-items: center;
@@ -9,6 +10,7 @@
     gap: 1.5rem;
     position: relative;
     z-index: 1;
+    box-sizing: border-box;
 }
 
 .site-header--with-breadcrumb {
@@ -21,7 +23,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    height: 1px;
+    height: 3px;
     background: linear-gradient(
         to right,
         transparent,
@@ -139,10 +141,14 @@
 
 .site-breadcrumb {
     width: 100%;
-    margin: 0 0 1.5rem;
+    max-width: none;
+    margin: 0 auto 1.5rem;
     padding-inline: clamp(1.25rem, 5vw, 4rem);
-    color: var(--text-secondary);
+    position: relative;
+    z-index: 1;
+    color: #858b96;
     font-size: 0.82rem;
+    line-height: 1.6;
     box-sizing: border-box;
 }
 
@@ -157,34 +163,36 @@
 .site-breadcrumb li + li::before {
     content: "/";
     margin-right: 0.55rem;
-    color: var(--text-secondary);
+    color: #858b96;
 }
 
 .site-breadcrumb a {
-    color: var(--text-secondary);
+    color: #858b96;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .site-breadcrumb a:hover {
-    color: var(--accent, #d4a359);
+    color: #d6a552;
 }
 
 .site-breadcrumb [aria-current="page"] {
-    color: var(--accent, #d4a359);
+    color: #d6a552;
     font-weight: 600;
 }
 
-body.page-bio .page-content {
-    max-width: none;
-    padding-inline: clamp(1.25rem, 5vw, 4rem);
+body.page-home .page-content,
+body.page-bio .page-content,
+body.page-gallery .page-content {
+    max-width: 860px;
+    margin-inline: auto;
 }
 
 .site-footer {
     width: 100%;
-    max-width: 860px;
+    max-width: none;
     margin: 2rem auto 0;
-    padding-top: 2rem;
+    padding: 2rem clamp(1.25rem, 5vw, 4rem) 0;
     position: relative;
     z-index: 1;
     color: var(--text-secondary);
@@ -193,8 +201,46 @@ body.page-bio .page-content {
     text-align: center;
 }
 
+/* Gunakan satu kontainer untuk seluruh halaman agar header dan konten selalu sejajar. */
+body .site-header,
+body .site-breadcrumb,
+body .page-content,
+body .site-footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+}
+
+body .site-header,
+body .site-breadcrumb,
+body .page-content,
+body .site-footer {
+    padding-left: clamp(1.25rem, 5vw, 4rem) !important;
+    padding-right: clamp(1.25rem, 5vw, 4rem) !important;
+}
+
+/* Semua halaman: header selalu dimulai dari posisi paling atas yang sama. */
+body {
+    padding-top: 0 !important;
+}
+
+body .site-header {
+    height: 80px;
+    margin-top: 0 !important;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
+body .site-header--with-breadcrumb {
+    margin-bottom: 0.75rem;
+}
+
 @media (max-width: 720px) {
     .site-header {
+        height: auto;
         align-items: flex-start;
         flex-direction: column;
         gap: 0.8rem;
