@@ -1,4 +1,7 @@
 /* Header, navigasi, breadcrumb, dan footer bersama */
+html {
+    scrollbar-gutter: stable;
+}
 .site-header {
     width: 100%;
     max-width: none;
