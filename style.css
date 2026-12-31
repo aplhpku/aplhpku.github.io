@@ -24,13 +24,7 @@
     bottom: 0;
     left: 0;
     height: 2px;
-    background: linear-gradient(
-        to right,
-        transparent,
-        rgba(214, 165, 82, 0.22) 16%,
-        rgba(214, 165, 82, 0.78) 50%,
-        rgba(214, 165, 82, 0.22) 84%,
-        transparent
+    background: #d6a552;
     );
     box-shadow: 0 0 8px rgba(255, 211, 138, 0.75);
 }
