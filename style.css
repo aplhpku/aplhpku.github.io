@@ -11,20 +11,11 @@
     position: relative;
     z-index: 1;
     box-sizing: border-box;
+    border-bottom: 2px solid #d6a552;
 }
 
 .site-header--with-breadcrumb {
     margin-bottom: 0.75rem;
-}
-
-.site-header::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    background: #d6a552;
 }
 
 .brand-group {
