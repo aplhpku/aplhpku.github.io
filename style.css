@@ -231,7 +231,7 @@ body .site-header--with-breadcrumb {
 }
 
 @media (max-width: 720px) {
-    .site-header {
+body .site-header {
         height: auto;
         align-items: flex-start;
         flex-direction: column;
