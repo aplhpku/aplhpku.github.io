@@ -3,98 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeri Portofolio</title>
-  <link rel="stylesheet" href="../style.css">
+  <title>Galeri — HarzenM</title>
+
+  <!-- Font & CSS Bersama dari Website Anda -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://unpkg.com"></script>
+
+  <!-- CSS Khusus Galeri (Terisolasi agar tidak menimpa Header & Footer) -->
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    .galeri-wrapper,
+    .galeri-wrapper * {
+      box-sizing: border-box;
+    }
+
+    .galeri-wrapper {
+      position: relative;
+      width: 100%;
+      height: 78vh;
       background-color: #070a12;
-      height: 100dvh;
-      width: 100vw;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
-    body::before {
+    .galeri-wrapper::after {
       content: "";
       position: absolute;
-      width: 60vw;
-      height: 60vw;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);
-      pointer-events: none;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
       inset: 0;
-      background: linear-gradient(
-        to right,
-        #070a12 0%,
-        transparent 8%,
-        transparent 92%,
-        #070a12 100%
-      );
+      background: linear-gradient(to right, #070a12 0%, transparent 8%, transparent 92%, #070a12 100%);
       pointer-events: none;
       z-index: 10;
     }
 
-    .wall-stage {
+    .galeri-wrapper .wall-stage {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
-      width: 100vw;
+      gap: 12px;
+      width: 100%;
       height: 100%;
-      padding: 28px 0;
+      padding: 20px 0;
     }
 
-    .marquee-row {
+    .galeri-wrapper .marquee-row {
       display: flex;
       width: max-content;
-      gap: 14px;
-      height: calc((100dvh - 110px) / 4);
+      gap: 12px;
+      height: calc((100% - 76px) / 4);
     }
 
-    .marquee-row.scroll-left {
-      animation: scrollLeft 45s linear infinite;
-    }
+    .galeri-wrapper .marquee-row.scroll-left { animation: scrollLeft 45s linear infinite; }
+    .galeri-wrapper .marquee-row.scroll-right { animation: scrollRight 48s linear infinite; }
+    .galeri-wrapper .marquee-row:hover { animation-play-state: paused; }
 
-    .marquee-row.scroll-right {
-      animation: scrollRight 48s linear infinite;
-    }
-
-    .marquee-row:hover {
-      animation-play-state: paused;
-    }
-
-    .photo-card {
+    .galeri-wrapper .photo-card {
       position: relative;
       height: 100%;
-      width: 220px;
+      width: 210px;
       border-radius: 12px;
       overflow: hidden;
       background-color: #131b2e;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
-    .photo-card.wide { width: 290px; }
-    .photo-card.square { width: 170px; }
+    .galeri-wrapper .photo-card.wide { width: 280px; }
+    .galeri-wrapper .photo-card.square { width: 160px; }
 
-    .photo-card:hover {
+    .galeri-wrapper .photo-card:hover {
       transform: scale(1.05);
       z-index: 20;
       box-shadow: 0 14px 32px rgba(56, 189, 248, 0.3);
       border-color: rgba(56, 189, 248, 0.65);
     }
 
-    .photo-card img {
+    .galeri-wrapper .photo-card img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -103,7 +92,7 @@
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
-    .photo-card img.fade-out {
+    .galeri-wrapper .photo-card img.fade-out {
       opacity: 0;
       transform: scale(1.12);
     }
@@ -121,17 +110,72 @@
 </head>
 <body>
 
-  <div class="wall-stage" id="wallStage">
-    <div class="marquee-row scroll-left" id="row1"></div>
-    <div class="marquee-row scroll-right" id="row2"></div>
-    <div class="marquee-row scroll-left" id="row3"></div>
-    <div class="marquee-row scroll-right" id="row4"></div>
-  </div>
+  <!-- HEADER BERSAMA (Sesuai struktur halaman Bio Anda) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">HM</span>
+        <span class="brand-text">HarzenM</span>
+      </a>
+      <nav class="site-nav" id="siteNav">
+        <a href="../">Beranda</a>
+        <a href="../produk/">Produk</a>
+        <a href="./" class="active">Galeri</a>
+        <a href="../bio/">Tentang</a>
+        <a href="../kontak/">Kontak</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
 
+  <!-- KONTEN GALERI 4 BARIS BERJALAN -->
+  <main>
+    <section class="galeri-wrapper">
+      <div class="wall-stage" id="wallStage">
+        <div class="marquee-row scroll-left" id="row1"></div>
+        <div class="marquee-row scroll-right" id="row2"></div>
+        <div class="marquee-row scroll-left" id="row3"></div>
+        <div class="marquee-row scroll-right" id="row4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER BERSAMA (Sesuai struktur halaman Bio Anda) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">HM</span>
+        <div>
+          <strong>HarzenM</strong>
+          <p>Solusi Furniture &amp; Interior Modern</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../">Beranda</a>
+        <a href="../produk/">Produk</a>
+        <a href="./">Galeri</a>
+        <a href="../bio/">Tentang</a>
+        <a href="../kontak/">Kontak</a>
+      </div>
+      <p class="footer-copy">&copy; 2025 HarzenM. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Bersama Website Anda & Inisialisasi Ikon -->
+  <script src="../assets/js/main.js"></script>
   <script>
-    // 1. Tempel seluruh daftar 35+ foto Anda di dalam kurung siku [ ] ini:
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+  </script>
+
+  <!-- Script Galeri 4 Baris Acak & Kecepatan Kontras -->
+  <script>
+    // 1. Tempel seluruh daftar foto Anda di dalam kurung siku [ ] ini:
     const images = [
-"foto/1 - Copy.jpg",
+      "foto/1 - Copy.jpg",
 "foto/1.jpg",
 "foto/19c72916687f45ed848b062758f82749.jpg",
 "foto/2 - Copy.jpg",
@@ -225,7 +269,6 @@
       document.getElementById('row4')
     ];
 
-    // 2. 4 Tingkat kecepatan kontras yang diacak setiap halaman dibuka
     const speedTiers = shuffleArray([18, 30, 48, 75]);
 
     rows.forEach((rowEl, index) => {
@@ -271,7 +314,6 @@
         });
       });
 
-      // 3. Ganti foto bergiliran di setiap baris (Baris 1 -> 2 -> 3 -> 4) hanya pada kartu yang terlihat di layar
       let currentRowTurn = 0;
 
       setInterval(() => {
@@ -290,7 +332,6 @@
         const pool = visiblePairs.length > 0 ? visiblePairs : targetRowPairs;
         const chosenPair = pool[Math.floor(Math.random() * pool.length)];
 
-        // Pastikan foto baru belum tampil di kartu mana pun saat ini
         const currentlyDisplayed = new Set();
         rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
 
