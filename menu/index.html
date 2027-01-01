@@ -42,8 +42,8 @@
     <!-- CSS Header & Footer -->
     <link rel="stylesheet" href="../style.css?v=12">
 
-    <style>
-        /* ===== DASAR (SAMA PERSIS DENGAN HALAMAN BIO) ===== */
+        <style>
+        /* ===== DASAR ===== */
         :root {
             --bg-canvas: #0f1115;
             --grid-line: rgba(255, 255, 255, 0.045);
@@ -106,7 +106,6 @@
             padding: 20px 0;
         }
 
-        /* Vignette halus di sisi kiri & kanan kotak agar aliran foto keluar-masuk mulus */
         .galeri-stage-box::after {
             content: '';
             position: absolute;
@@ -122,26 +121,29 @@
             z-index: 10;
         }
 
-        .marquee-row {
-            display: flex;
-            width: max-content;
+        .galeri-stage-box .marquee-row {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            width: max-content !important;
             gap: 14px;
             height: calc((100% - 42px) / 4);
+            will-change: transform;
         }
 
-        .marquee-row.scroll-left {
-            animation: scrollLeft 45s linear infinite;
+        /* Gunakan !important & nama keyframe unik agar tidak tertimpa effects.css */
+        .galeri-stage-box .marquee-row.scroll-left {
+            animation: galeriMarqueeLeft var(--row-dur, 40s) linear var(--row-del, 0s) infinite !important;
         }
 
-        .marquee-row.scroll-right {
-            animation: scrollRight 48s linear infinite;
+        .galeri-stage-box .marquee-row.scroll-right {
+            animation: galeriMarqueeRight var(--row-dur, 45s) linear var(--row-del, 0s) infinite !important;
         }
 
-        .marquee-row:hover {
-            animation-play-state: paused;
+        .galeri-stage-box .marquee-row:hover {
+            animation-play-state: paused !important;
         }
 
-        .photo-card {
+        .galeri-stage-box .photo-card {
             position: relative;
             height: 100%;
             width: 220px;
@@ -156,17 +158,17 @@
                         border-color 0.35s ease;
         }
 
-        .photo-card.wide { width: 290px; }
-        .photo-card.square { width: 170px; }
+        .galeri-stage-box .photo-card.wide { width: 290px; }
+        .galeri-stage-box .photo-card.square { width: 170px; }
 
-        .photo-card:hover {
+        .galeri-stage-box .photo-card:hover {
             transform: scale(1.05);
             z-index: 20;
             border-color: var(--gold-main);
             box-shadow: 0 12px 28px var(--gold-glow);
         }
 
-        .photo-card img {
+        .galeri-stage-box .photo-card img {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -176,49 +178,41 @@
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .photo-card img.fade-out {
+        .galeri-stage-box .photo-card img.fade-out {
             opacity: 0;
             transform: scale(1.12);
         }
 
-        @keyframes scrollLeft {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        @keyframes galeriMarqueeLeft {
+            0%   { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        @keyframes scrollRight {
-            0%   { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
+        @keyframes galeriMarqueeRight {
+            0%   { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
         }
 
-        /* ===== TAMPILAN HP (SAMA PERSIS DENGAN HALAMAN BIO) ===== */
+        /* ===== TAMPILAN HP ===== */
         @media (max-width: 720px) {
-            body {
-                padding-inline: 0;
-            }
-
-            .page-content {
-                max-width: 100%;
-                padding-inline: 0.75rem;
-            }
-
+            body { padding-inline: 0; }
+            .page-content { max-width: 100%; padding-inline: 0.75rem; }
             .galeri-stage-box {
                 height: 68dvh;
                 min-height: 420px;
                 gap: 10px;
                 padding: 14px 0;
             }
-
-            .marquee-row {
+            .galeri-stage-box .marquee-row {
                 gap: 10px;
                 height: calc((100% - 30px) / 4);
             }
-
-            .photo-card { width: 160px; }
-            .photo-card.wide { width: 210px; }
-            .photo-card.square { width: 130px; }
+            .galeri-stage-box .photo-card { width: 160px; }
+            .galeri-stage-box .photo-card.wide { width: 210px; }
+            .galeri-stage-box .photo-card.square { width: 130px; }
         }
     </style>
+
 
     <!-- Efek & animasi bersama -->
     <link rel="stylesheet" href="../effects.css?v=1">
@@ -247,8 +241,8 @@
     <script src="../script.js?v=12" defer></script>
 
     <!-- JS Galeri 4 Baris Acak & Otomatis -->
-    <script>
-        // 1. Tempel seluruh daftar 35+ foto Anda di dalam kurung siku [ ] ini:
+        <script>
+        // 1. Tempel seluruh daftar foto Anda di dalam kurung siku [ ] ini:
         const images = [
             "foto/1 - Copy.jpg",
 "foto/1.jpg",
@@ -344,14 +338,14 @@
             document.getElementById('row4')
         ];
 
-        // 2. 4 Tingkat kecepatan kontras yang diacak setiap halaman dibuka
+        // 2. Atur 4 tingkat kecepatan kontras via CSS Variables (--row-dur & --row-del)
         const speedTiers = shuffleArray([18, 30, 48, 75]);
 
         rows.forEach((rowEl, index) => {
             const duration = (speedTiers[index] + (Math.random() * 4 - 2)).toFixed(2);
-            rowEl.style.animationDuration = `${duration}s`;
             const randomDelay = -(Math.random() * duration).toFixed(2);
-            rowEl.style.animationDelay = `${randomDelay}s`;
+            rowEl.style.setProperty('--row-dur', `${duration}s`);
+            rowEl.style.setProperty('--row-del', `${randomDelay}s`);
         });
 
         const sizeClasses = ['', 'wide', 'square'];
@@ -430,5 +424,6 @@
             }, 1500);
         }
     </script>
+
 </body>
 </html>
