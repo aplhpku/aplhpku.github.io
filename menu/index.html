@@ -1,247 +1,316 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-38X6TJYMZT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-38X6TJYMZT');
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Portofolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #070a12;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    body::before {
+      content: "";
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);
+      pointer-events: none;
+    }
 
-    <!-- SEO & Kata Kunci -->
-    <title>Galeri</title>
-    <meta name="description" content="Galeri contoh proyek interior dan furniture Harzen Meirisna (Harzen M).">
-    <meta name="keywords" content="Harzen Meirisna, Harzen M, Galeri Interior, Furniture, Portfolio, Desain Interior, Harzen, Design & Built, Viral, Lucu, FYP">
-    <meta name="author" content="Harzen Meirisna">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://harzenm.com/menu/index.html">
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        #070a12 0%,
+        transparent 8%,
+        transparent 92%,
+        #070a12 100%
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
 
-    <!-- Favicon -->
-    <link rel="icon" href="../favicon.png" type="image/png" sizes="144x144">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    .wall-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      width: 100vw;
+      height: 100%;
+      padding: 28px 0;
+    }
 
-    <!-- Pratinjau WhatsApp & Media Sosial -->
-    <meta property="og:site_name" content="Harzen M">
-    <meta property="og:title" content="Galeri — Harzen M">
-    <meta property="og:description" content="Galeri contoh proyek interior dan furniture Harzen M.">
-    <meta property="og:url" content="https://harzenm.com/menu/index.html">
-    <meta property="og:image" content="https://harzenm.com/favicon.png">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="id_ID">
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      height: calc((100dvh - 110px) / 4);
+    }
 
-    <!-- Font Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    .marquee-row.scroll-left {
+      animation: scrollLeft 45s linear infinite;
+    }
 
-    <!-- Layout Header & Footer Utama -->
-    <link rel="stylesheet" href="../style.css?v=12">
+    .marquee-row.scroll-right {
+      animation: scrollRight 48s linear infinite;
+    }
 
-    <style>
-        /* ===== DASAR ===== */
-        :root {
-            --bg-main: #0b0c0f;
-            --bg-card: rgba(25, 27, 32, 0.9);
-            --accent: #d6a552;
-            --accent-hover: #e6bd75;
-            --text-primary: #f4f4f5;
-            --text-secondary: #858b96;
-            --border-color: rgba(255, 255, 255, 0.08);
-        }
+    .marquee-row:hover {
+      animation-play-state: paused;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    .photo-card {
+      position: relative;
+      height: 100%;
+      width: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #131b2e;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
 
-        body {
-            min-height: 100vh;
-            padding: 0 0 2rem;
-            overflow-x: hidden;
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-        }
+    .photo-card.wide { width: 290px; }
+    .photo-card.square { width: 170px; }
 
-        /* ===== KONTEN ===== */
-        .page-content {
-            width: 100%;
-            max-width: none;
-            margin-inline: auto;
-            padding-inline: clamp(1.25rem, 5vw, 4rem);
-        }
+    .photo-card:hover {
+      transform: scale(1.05);
+      z-index: 20;
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.3);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
 
-        .intro {
-            margin-bottom: 36px;
-            text-align: center;
-        }
+    .photo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
 
-        .intro p {
-            max-width: 600px;
-            margin: 0 auto;
-            color: var(--text-secondary);
-        }
+    .photo-card img.fade-out {
+      opacity: 0;
+      transform: scale(1.12);
+    }
 
-        .gallery {
-            display: grid;
-            gap: 20px;
-        }
+    @keyframes scrollLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
-        /* ===== GALERI BERJALAN ===== */
-        .marquee {
-            padding: 4px 0 12px;
-            overflow: hidden;
-        }
-
-        .marquee-track {
-            display: flex;
-            width: max-content;
-        }
-
-        /* ===== KARTU PROYEK ===== */
-        .project-card {
-            position: relative;
-            flex: 0 0 clamp(260px, 34vw, 390px);
-            height: clamp(210px, 27vw, 290px);
-            margin-right: 18px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-        }
-
-        .project-card img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .project-caption {
-            position: absolute;
-            right: 20px;
-            bottom: 17px;
-            left: 20px;
-            z-index: 1;
-        }
-
-        .project-caption span {
-            color: var(--accent);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
-        }
-
-        .project-caption h2 {
-            margin-top: 3px;
-            font-size: 1.12rem;
-            line-height: 1.3;
-        }
-
-        .note {
-            max-width: 860px;
-            margin: 18px auto 0;
-            color: var(--text-secondary);
-            font-size: 0.82rem;
-            text-align: center;
-        }
-
-        /* ===== TAMPILAN HP ===== */
-        @media (max-width: 600px) {
-            .intro { margin-bottom: 28px; }
-            .project-card { flex-basis: 78vw; height: 220px; margin-right: 12px; }
-        }
-    </style>
-
-    <!-- Efek & animasi bersama -->
-    <link rel="stylesheet" href="../effects.css?v=1">
+    @keyframes scrollRight {
+      0%   { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header Otomatis -->
-    <div data-site-header></div>
-    
-    <main class="page-content">
+  <div class="wall-stage" id="wallStage">
+    <div class="marquee-row scroll-left" id="row1"></div>
+    <div class="marquee-row scroll-right" id="row2"></div>
+    <div class="marquee-row scroll-left" id="row3"></div>
+    <div class="marquee-row scroll-right" id="row4"></div>
+  </div>
 
-        <section class="gallery" aria-label="Foto contoh proyek interior">
-            <!-- Baris 1: bergerak ke kiri. Kartu salinan wajib ada agar putaran mulus -->
-            <div class="marquee">
-                <div class="marquee-track">
-                    <article class="project-card">
-                        <img src="../menu/1.jpg" alt="Deskripsi foto" loading="lazy">
-                        <div class="project-caption"><span>Interior Kantor</span><h2>Cafetarian Office</h2></div>
-                    </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Interior rumah modern dengan pencahayaan alami" loading="lazy">
-                        <div class="project-caption"><span>Interior Hunian</span><h2>Hunian Minimalis</h2></div>
-                    </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Ruang interior dengan material dan finishing kayu" loading="lazy">
-                        <div class="project-caption"><span>Desain Interior</span><h2>Detail Material &amp; Finishing</h2></div>
-                    </article>
+  <script>
+    // 1. Tempel seluruh daftar 35+ foto Anda di dalam kurung siku [ ] ini:
+    const images = [
+"foto/1 - Copy.jpg",
+"foto/1.jpg",
+"foto/19c72916687f45ed848b062758f82749.jpg",
+"foto/2 - Copy.jpg",
+"foto/2.jpg",
+"foto/20221205_160232.jpg",
+"foto/20221205_160250.jpg",
+"foto/20221205_160518.jpg",
+"foto/20221205_160552.jpg",
+"foto/20221205_160606.jpg",
+"foto/20221205_160619.jpg",
+"foto/20221205_160630.jpg",
+"foto/20221205_160731.jpg",
+"foto/20221205_160747.jpg",
+"foto/20221205_160820.jpg",
+"foto/3 - Copy.jpg",
+"foto/3.jpg",
+"foto/4 - Copy.jpg",
+"foto/4.jpg",
+"foto/53914c7d15bd4698a9dd9aab3721738c.jpg",
+"foto/6061def885c44d3095cdeeb732d07a96.jpg",
+"foto/BIRDEYE 1.jpg",
+"foto/BIRDEYE 2.jpg",
+"foto/BOUVALDIA LIV ROOM (1).jpg",
+"foto/BOUVALDIA LIV ROOM (2).jpg",
+"foto/cam1.jpg",
+"foto/cam2.jpg",
+"foto/cam3.jpg",
+"foto/cam4.jpg",
+"foto/cam5.jpg",
+"foto/front-1.jpg",
+"foto/IMG-20160222-WA0007.jpg",
+"foto/IMG-20221206-WA0166.jpg",
+"foto/IMG-20221206-WA0172.jpg",
+"foto/IMG-20221206-WA0174.jpg",
+"foto/IMG_6169.JPG",
+"foto/IMG_6170.JPG",
+"foto/large bedroom (1).jpg",
+"foto/large bedroom (2).jpg",
+"foto/large bedroom (3).jpg",
+"foto/LIFT REV1.jpg",
+"foto/liv room (1).jpg",
+"foto/liv room (2).jpg",
+"foto/liv room (3).jpg",
+"foto/liv room (4).jpg",
+"foto/liv room2 - Copy.jpg",
+"foto/liv room2.jpg",
+"foto/liv room3 - Copy.jpg",
+"foto/liv room3.jpg",
+"foto/liv room4 - Copy.jpg",
+"foto/liv room4.jpg",
+"foto/MEJA MAKAN 1500X750.jpg",
+"foto/RSL.jpg",
+"foto/small bedroom (1).jpg",
+"foto/small bedroom (2).jpg",
+"foto/small bedroom 1 - Copy.jpg",
+"foto/small bedroom 1.jpg",
+"foto/dapur ancol (1).jpeg",
+"foto/dapur ancol (2).jpeg",
+"foto/dapur ancol (3).jpeg",
+"foto/dapur ancol (4).jpeg",
+"foto/Gemini_Generated_Image (1).jpeg",
+"foto/Gemini_Generated_Image (2).jpeg",
+"foto/Gemini_Generated_Image (3).jpeg",
+"foto/Gemini_Generated_Image - Copy.jpeg",
+"foto/Gemini_Generated_Image.jpeg",
+"foto/kamar ancol (1).jpeg",
+"foto/kamar ancol (2).jpeg",
+"foto/kamar ancol (3).jpeg",
+"foto/kamar ancol (4).jpeg",
+"foto/c1.png",
+"foto/c2.png",
+"foto/c3.png",
+"foto/COFFEE TABLE.png",
+"foto/console1 R1.png",
+"foto/MEJA TV.png",
 
-                    <!-- Salinan baris 1 -->
-                    <article class="project-card" aria-hidden="true">
-                        <img src="../menu/1.jpg" alt="Deskripsi foto" loading="lazy">
-                        <div class="project-caption"><span>Interior Kantor</span><h2>Cafetarian Office</h2></div>
-                    </article>
-                    <article class="project-card" aria-hidden="true">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
-                        <div class="project-caption"><span>Interior Hunian</span><h2>Hunian Minimalis</h2></div>
-                    </article>
-                    <article class="project-card" aria-hidden="true">
-                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
-                        <div class="project-caption"><span>Desain Interior</span><h2>Detail Material &amp; Finishing</h2></div>
-                    </article>
-                </div>
-            </div>
+    ];
 
-            <!-- Baris 2: bergerak ke kanan -->
-            <div class="marquee marquee--reverse">
-                <div class="marquee-track">
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Desain ruang makan dengan meja dan kursi modern" loading="lazy">
-                        <div class="project-caption"><span>Furniture</span><h2>Ruang Makan</h2></div>
-                    </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Dapur modern dengan kabinet dan countertop" loading="lazy">
-                        <div class="project-caption"><span>Furniture</span><h2>Kitchen Set</h2></div>
-                    </article>
-                    <article class="project-card">
-                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Interior hunian dengan tata ruang terbuka" loading="lazy">
-                        <div class="project-caption"><span>Desain Interior</span><h2>Tata Ruang Terbuka</h2></div>
-                    </article>
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
 
-                    <!-- Salinan baris 2 -->
-                    <article class="project-card" aria-hidden="true">
-                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
-                        <div class="project-caption"><span>Furniture</span><h2>Ruang Makan</h2></div>
-                    </article>
-                    <article class="project-card" aria-hidden="true">
-                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
-                        <div class="project-caption"><span>Furniture</span><h2>Kitchen Set</h2></div>
-                    </article>
-                    <article class="project-card" aria-hidden="true">
-                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
-                        <div class="project-caption"><span>Desain Interior</span><h2>Tata Ruang Terbuka</h2></div>
-                    </article>
-                </div>
-            </div>
-        </section>
+    const rows = [
+      document.getElementById('row1'),
+      document.getElementById('row2'),
+      document.getElementById('row3'),
+      document.getElementById('row4')
+    ];
 
-        <p class="note">Beberapa foto di halaman ini adalah hasil karya dan contoh dari Unsplash.</p>
-    </main>
+    // 2. 4 Tingkat kecepatan kontras yang diacak setiap halaman dibuka
+    const speedTiers = shuffleArray([18, 30, 48, 75]);
 
-    <!-- Footer Otomatis -->
-    <div data-site-footer></div>
+    rows.forEach((rowEl, index) => {
+      const duration = (speedTiers[index] + (Math.random() * 4 - 2)).toFixed(2);
+      rowEl.style.animationDuration = `${duration}s`;
+      const randomDelay = -(Math.random() * duration).toFixed(2);
+      rowEl.style.animationDelay = `${randomDelay}s`;
+    });
 
-    <script src="../script.js?v=12" defer></script>
+    const sizeClasses = ['', 'wide', 'square'];
+    const rowCardPairs = [[], [], [], []];
+
+    if (images.length > 0) {
+      const shuffled = shuffleArray([...images]);
+      const itemsPerRow = 8;
+
+      rows.forEach((rowEl, rowIndex) => {
+        const rowCards = [];
+
+        for (let i = 0; i < itemsPerRow; i++) {
+          const src = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
+          const sizeClass = sizeClasses[(i + rowIndex) % sizeClasses.length];
+
+          const card = document.createElement('div');
+          card.className = `photo-card ${sizeClass}`;
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          card.appendChild(img);
+
+          rowEl.appendChild(card);
+          rowCards.push(card);
+        }
+
+        rowCards.forEach((origCard) => {
+          const cloneCard = origCard.cloneNode(true);
+          rowEl.appendChild(cloneCard);
+          rowCardPairs[rowIndex].push({
+            cards: [origCard, cloneCard],
+            imgs: [origCard.querySelector('img'), cloneCard.querySelector('img')]
+          });
+        });
+      });
+
+      // 3. Ganti foto bergiliran di setiap baris (Baris 1 -> 2 -> 3 -> 4) hanya pada kartu yang terlihat di layar
+      let currentRowTurn = 0;
+
+      setInterval(() => {
+        if (images.length < 2) return;
+
+        const targetRowPairs = rowCardPairs[currentRowTurn];
+        currentRowTurn = (currentRowTurn + 1) % 4;
+
+        const visiblePairs = targetRowPairs.filter(pair =>
+          pair.cards.some(card => {
+            const rect = card.getBoundingClientRect();
+            return rect.right > 40 && rect.left < window.innerWidth - 40;
+          })
+        );
+
+        const pool = visiblePairs.length > 0 ? visiblePairs : targetRowPairs;
+        const chosenPair = pool[Math.floor(Math.random() * pool.length)];
+
+        // Pastikan foto baru belum tampil di kartu mana pun saat ini
+        const currentlyDisplayed = new Set();
+        rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
+
+        const unusedImages = images.filter(src => !currentlyDisplayed.has(src));
+        const candidatePool = unusedImages.length > 0 ? unusedImages : images.filter(src => src !== chosenPair.imgs[0].getAttribute('src'));
+        const nextSrc = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+
+        const preloader = new Image();
+        preloader.src = nextSrc;
+        preloader.onload = () => {
+          chosenPair.imgs.forEach(img => img.classList.add('fade-out'));
+          setTimeout(() => {
+            chosenPair.imgs.forEach(img => {
+              img.src = nextSrc;
+              img.classList.remove('fade-out');
+            });
+          }, 800);
+        };
+      }, 1500);
+    }
+  </script>
+
 </body>
 </html>
