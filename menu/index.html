@@ -1,86 +1,256 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeri — HarzenM</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-38X6TJYMZT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-38X6TJYMZT');
+    </script>
 
-  <!-- Font & CSS Bersama dari Website Anda -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <script src="https://unpkg.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- CSS Khusus Galeri (Terisolasi agar tidak menimpa Header & Footer) -->
-  v
+    <!-- SEO & Kata Kunci -->
+    <title>Galeri — Harzen M</title>
+    <meta name="description" content="Galeri portofolio desain interior, furniture, dan gambar kerja oleh Harzen M.">
+    <meta name="keywords" content="Harzen Meirisna, Harzen M, Galeri, Portofolio, Desain Interior, Furniture, Harzen">
+    <meta name="author" content="Harzen Meirisna">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://harzenm.com">
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="144x144">
+    <link rel="apple-touch-icon" href="../favicon.png">
+
+    <!-- Pratinjau WhatsApp & Media Sosial -->
+    <meta property="og:site_name" content="Harzen M">
+    <meta property="og:title" content="Galeri — Harzen M">
+    <meta property="og:description" content="Galeri portofolio desain interior dan furniture Harzen M.">
+    <meta property="og:url" content="https://harzenm.com">
+    <meta property="og:image" content="https://harzenm.com/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Header & Footer -->
+    <link rel="stylesheet" href="../style.css?v=12">
+
+    <style>
+        /* ===== DASAR (SAMA PERSIS DENGAN HALAMAN BIO) ===== */
+        :root {
+            --bg-canvas: #0f1115;
+            --grid-line: rgba(255, 255, 255, 0.045);
+            --card-bg: linear-gradient(180deg, rgba(28, 31, 38, 0.94) 0%, rgba(19, 21, 26, 0.96) 100%);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --gold-main: #d4a359;
+            --gold-bright: #f2c679;
+            --gold-glow: rgba(212, 163, 89, 0.25);
+            --accent: #d4a359;
+            --text-primary: #f1f3f5;
+            --text-secondary: #8f96a3;
+            --text-muted: #5c6370;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 0 0 3rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: none;
+            margin-inline: auto;
+            padding-inline: clamp(1.25rem, 5vw, 4rem);
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        /* ===== KONTAINER GALERI 4 BARIS BERJALAN ===== */
+        .galeri-stage-box {
+            position: relative;
+            width: 100%;
+            height: 76dvh;
+            min-height: 500px;
+            max-height: 820px;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            background: rgba(13, 15, 19, 0.55);
+            backdrop-filter: blur(14px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            padding: 20px 0;
+        }
+
+        /* Vignette halus di sisi kiri & kanan kotak agar aliran foto keluar-masuk mulus */
+        .galeri-stage-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                var(--bg-canvas) 0%,
+                transparent 6%,
+                transparent 94%,
+                var(--bg-canvas) 100%
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .marquee-row {
+            display: flex;
+            width: max-content;
+            gap: 14px;
+            height: calc((100% - 42px) / 4);
+        }
+
+        .marquee-row.scroll-left {
+            animation: scrollLeft 45s linear infinite;
+        }
+
+        .marquee-row.scroll-right {
+            animation: scrollRight 48s linear infinite;
+        }
+
+        .marquee-row:hover {
+            animation-play-state: paused;
+        }
+
+        .photo-card {
+            position: relative;
+            height: 100%;
+            width: 220px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #13151a;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+        }
+
+        .photo-card.wide { width: 290px; }
+        .photo-card.square { width: 170px; }
+
+        .photo-card:hover {
+            transform: scale(1.05);
+            z-index: 20;
+            border-color: var(--gold-main);
+            box-shadow: 0 12px 28px var(--gold-glow);
+        }
+
+        .photo-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .photo-card img.fade-out {
+            opacity: 0;
+            transform: scale(1.12);
+        }
+
+        @keyframes scrollLeft {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scrollRight {
+            0%   { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* ===== TAMPILAN HP (SAMA PERSIS DENGAN HALAMAN BIO) ===== */
+        @media (max-width: 720px) {
+            body {
+                padding-inline: 0;
+            }
+
+            .page-content {
+                max-width: 100%;
+                padding-inline: 0.75rem;
+            }
+
+            .galeri-stage-box {
+                height: 68dvh;
+                min-height: 420px;
+                gap: 10px;
+                padding: 14px 0;
+            }
+
+            .marquee-row {
+                gap: 10px;
+                height: calc((100% - 30px) / 4);
+            }
+
+            .photo-card { width: 160px; }
+            .photo-card.wide { width: 210px; }
+            .photo-card.square { width: 130px; }
+        }
+    </style>
+
+    <!-- Efek & animasi bersama -->
+    <link rel="stylesheet" href="../effects.css?v=1">
 </head>
 <body>
 
-  <!-- HEADER BERSAMA (Sesuai struktur halaman Bio Anda) -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="../" class="brand">
-        <span class="brand-mark">HM</span>
-        <span class="brand-text">HarzenM</span>
-      </a>
-      <nav class="site-nav" id="siteNav">
-        <a href="../">Beranda</a>
-        <a href="../produk/">Produk</a>
-        <a href="./" class="active">Galeri</a>
-        <a href="../bio/">Tentang</a>
-        <a href="../kontak/">Kontak</a>
-      </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
-        <i data-lucide="menu"></i>
-      </button>
-    </div>
-  </header>
+    <!-- Header otomatis dari script.js -->
+    <div data-site-header></div>
 
-  <!-- KONTEN GALERI 4 BARIS BERJALAN -->
-<section class="galeri-wrapper">
-  <div class="wall-stage" id="wallStage">
-    <div class="marquee-row scroll-left" id="row1"></div>
-    <div class="marquee-row scroll-right" id="row2"></div>
-    <div class="marquee-row scroll-left" id="row3"></div>
-    <div class="marquee-row scroll-right" id="row4"></div>
-  </div>
-</section>
+    <main class="page-content">
 
+        <!-- Kontainer Utama Galeri Tanpa Deskripsi -->
+        <section class="galeri-stage-box" aria-label="Galeri Portofolio">
+            <div class="marquee-row scroll-left" id="row1"></div>
+            <div class="marquee-row scroll-right" id="row2"></div>
+            <div class="marquee-row scroll-left" id="row3"></div>
+            <div class="marquee-row scroll-right" id="row4"></div>
+        </section>
 
-  <!-- FOOTER BERSAMA (Sesuai struktur halaman Bio Anda) -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark">HM</span>
-        <div>
-          <strong>HarzenM</strong>
-          <p>Solusi Furniture &amp; Interior Modern</p>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="../">Beranda</a>
-        <a href="../produk/">Produk</a>
-        <a href="./">Galeri</a>
-        <a href="../bio/">Tentang</a>
-        <a href="../kontak/">Kontak</a>
-      </div>
-      <p class="footer-copy">&copy; 2025 HarzenM. All rights reserved.</p>
-    </div>
-  </footer>
+    </main>
 
-  <!-- Script Bersama Website Anda & Inisialisasi Ikon -->
-  <script src="../assets/js/main.js"></script>
-  <script>
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
-  </script>
+    <!-- Footer otomatis dari script.js -->
+    <div data-site-footer></div>
 
-  <!-- Script Galeri 4 Baris Acak & Kecepatan Kontras -->
-<script>
-  const images = [
-    "foto/1 - Copy.jpg",
+    <!-- JS Header & Footer -->
+    <script src="../script.js?v=12" defer></script>
+
+    <!-- JS Galeri 4 Baris Acak & Otomatis -->
+    <script>
+        // 1. Tempel seluruh daftar 35+ foto Anda di dalam kurung siku [ ] ini:
+        const images = [
+            "foto/1 - Copy.jpg",
 "foto/1.jpg",
 "foto/19c72916687f45ed848b062758f82749.jpg",
 "foto/2 - Copy.jpg",
@@ -157,108 +327,108 @@
 "foto/console1 R1.png",
 "foto/MEJA TV.png",
 
-  ];
+        ];
 
-  function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-  }
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
 
-  const rows = [
-    document.getElementById('row1'),
-    document.getElementById('row2'),
-    document.getElementById('row3'),
-    document.getElementById('row4')
-  ];
+        const rows = [
+            document.getElementById('row1'),
+            document.getElementById('row2'),
+            document.getElementById('row3'),
+            document.getElementById('row4')
+        ];
 
-  const speedTiers = shuffleArray([18, 30, 48, 75]);
+        // 2. 4 Tingkat kecepatan kontras yang diacak setiap halaman dibuka
+        const speedTiers = shuffleArray([18, 30, 48, 75]);
 
-  rows.forEach((rowEl, index) => {
-    const duration = (speedTiers[index] + (Math.random() * 4 - 2)).toFixed(2);
-    rowEl.style.animationDuration = `${duration}s`;
-    const randomDelay = -(Math.random() * duration).toFixed(2);
-    rowEl.style.animationDelay = `${randomDelay}s`;
-  });
-
-  const sizeClasses = ['', 'wide', 'square'];
-  const rowCardPairs = [[], [], [], []];
-
-  if (images.length > 0) {
-    const shuffled = shuffleArray([...images]);
-    const itemsPerRow = 8;
-
-    rows.forEach((rowEl, rowIndex) => {
-      const rowCards = [];
-
-      for (let i = 0; i < itemsPerRow; i++) {
-        const src = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
-        const sizeClass = sizeClasses[(i + rowIndex) % sizeClasses.length];
-
-        const card = document.createElement('div');
-        card.className = `photo-card ${sizeClass}`;
-
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = '';
-        card.appendChild(img);
-
-        rowEl.appendChild(card);
-        rowCards.push(card);
-      }
-
-      rowCards.forEach((origCard) => {
-        const cloneCard = origCard.cloneNode(true);
-        rowEl.appendChild(cloneCard);
-        rowCardPairs[rowIndex].push({
-          cards: [origCard, cloneCard],
-          imgs: [origCard.querySelector('img'), cloneCard.querySelector('img')]
+        rows.forEach((rowEl, index) => {
+            const duration = (speedTiers[index] + (Math.random() * 4 - 2)).toFixed(2);
+            rowEl.style.animationDuration = `${duration}s`;
+            const randomDelay = -(Math.random() * duration).toFixed(2);
+            rowEl.style.animationDelay = `${randomDelay}s`;
         });
-      });
-    });
 
-    let currentRowTurn = 0;
+        const sizeClasses = ['', 'wide', 'square'];
+        const rowCardPairs = [[], [], [], []];
 
-    setInterval(() => {
-      if (images.length < 2) return;
+        if (images.length > 0) {
+            const shuffled = shuffleArray([...images]);
+            const itemsPerRow = 8;
 
-      const targetRowPairs = rowCardPairs[currentRowTurn];
-      currentRowTurn = (currentRowTurn + 1) % 4;
+            rows.forEach((rowEl, rowIndex) => {
+                const rowCards = [];
 
-      const visiblePairs = targetRowPairs.filter(pair =>
-        pair.cards.some(card => {
-          const rect = card.getBoundingClientRect();
-          return rect.right > 40 && rect.left < window.innerWidth - 40;
-        })
-      );
+                for (let i = 0; i < itemsPerRow; i++) {
+                    const src = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
+                    const sizeClass = sizeClasses[(i + rowIndex) % sizeClasses.length];
 
-      const pool = visiblePairs.length > 0 ? visiblePairs : targetRowPairs;
-      const chosenPair = pool[Math.floor(Math.random() * pool.length)];
+                    const card = document.createElement('div');
+                    card.className = `photo-card ${sizeClass}`;
 
-      const currentlyDisplayed = new Set();
-      rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = '';
+                    card.appendChild(img);
 
-      const unusedImages = images.filter(src => !currentlyDisplayed.has(src));
-      const candidatePool = unusedImages.length > 0 ? unusedImages : images.filter(src => src !== chosenPair.imgs[0].getAttribute('src'));
-      const nextSrc = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+                    rowEl.appendChild(card);
+                    rowCards.push(card);
+                }
 
-      const preloader = new Image();
-      preloader.src = nextSrc;
-      preloader.onload = () => {
-        chosenPair.imgs.forEach(img => img.classList.add('fade-out'));
-        setTimeout(() => {
-          chosenPair.imgs.forEach(img => {
-            img.src = nextSrc;
-            img.classList.remove('fade-out');
-          });
-        }, 800);
-      };
-    }, 1500);
-  }
-</script>
+                rowCards.forEach((origCard) => {
+                    const cloneCard = origCard.cloneNode(true);
+                    rowEl.appendChild(cloneCard);
+                    rowCardPairs[rowIndex].push({
+                        cards: [origCard, cloneCard],
+                        imgs: [origCard.querySelector('img'), cloneCard.querySelector('img')]
+                    });
+                });
+            });
 
+            // 3. Ganti foto bergiliran (Baris 1 -> 2 -> 3 -> 4) hanya pada kartu yang terlihat di layar
+            let currentRowTurn = 0;
 
+            setInterval(() => {
+                if (images.length < 2) return;
+
+                const targetRowPairs = rowCardPairs[currentRowTurn];
+                currentRowTurn = (currentRowTurn + 1) % 4;
+
+                const visiblePairs = targetRowPairs.filter(pair =>
+                    pair.cards.some(card => {
+                        const rect = card.getBoundingClientRect();
+                        return rect.right > 40 && rect.left < window.innerWidth - 40;
+                    })
+                );
+
+                const pool = visiblePairs.length > 0 ? visiblePairs : targetRowPairs;
+                const chosenPair = pool[Math.floor(Math.random() * pool.length)];
+
+                const currentlyDisplayed = new Set();
+                rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
+
+                const unusedImages = images.filter(src => !currentlyDisplayed.has(src));
+                const candidatePool = unusedImages.length > 0 ? unusedImages : images.filter(src => src !== chosenPair.imgs[0].getAttribute('src'));
+                const nextSrc = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+
+                const preloader = new Image();
+                preloader.src = nextSrc;
+                preloader.onload = () => {
+                    chosenPair.imgs.forEach(img => img.classList.add('fade-out'));
+                    setTimeout(() => {
+                        chosenPair.imgs.forEach(img => {
+                            img.src = nextSrc;
+                            img.classList.remove('fade-out');
+                        });
+                    }, 800);
+                };
+            }, 1500);
+        }
+    </script>
 </body>
 </html>
