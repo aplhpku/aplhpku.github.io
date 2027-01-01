@@ -13,100 +13,7 @@
   <script src="https://unpkg.com"></script>
 
   <!-- CSS Khusus Galeri (Terisolasi agar tidak menimpa Header & Footer) -->
-  <style>
-    .galeri-wrapper,
-    .galeri-wrapper * {
-      box-sizing: border-box;
-    }
-
-    .galeri-wrapper {
-      position: relative;
-      width: 100%;
-      height: 78vh;
-      background-color: #070a12;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .galeri-wrapper::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, #070a12 0%, transparent 8%, transparent 92%, #070a12 100%);
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .galeri-wrapper .wall-stage {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      height: 100%;
-      padding: 20px 0;
-    }
-
-    .galeri-wrapper .marquee-row {
-      display: flex;
-      width: max-content;
-      gap: 12px;
-      height: calc((100% - 76px) / 4);
-    }
-
-    .galeri-wrapper .marquee-row.scroll-left { animation: scrollLeft 45s linear infinite; }
-    .galeri-wrapper .marquee-row.scroll-right { animation: scrollRight 48s linear infinite; }
-    .galeri-wrapper .marquee-row:hover { animation-play-state: paused; }
-
-    .galeri-wrapper .photo-card {
-      position: relative;
-      height: 100%;
-      width: 210px;
-      border-radius: 12px;
-      overflow: hidden;
-      background-color: #131b2e;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      flex-shrink: 0;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    .galeri-wrapper .photo-card.wide { width: 280px; }
-    .galeri-wrapper .photo-card.square { width: 160px; }
-
-    .galeri-wrapper .photo-card:hover {
-      transform: scale(1.05);
-      z-index: 20;
-      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.3);
-      border-color: rgba(56, 189, 248, 0.65);
-    }
-
-    .galeri-wrapper .photo-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .galeri-wrapper .photo-card img.fade-out {
-      opacity: 0;
-      transform: scale(1.12);
-    }
-
-    @keyframes scrollLeft {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    @keyframes scrollRight {
-      0%   { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
-  </style>
+  v
 </head>
 <body>
 
@@ -131,16 +38,15 @@
   </header>
 
   <!-- KONTEN GALERI 4 BARIS BERJALAN -->
-  <main>
-    <section class="galeri-wrapper">
-      <div class="wall-stage" id="wallStage">
-        <div class="marquee-row scroll-left" id="row1"></div>
-        <div class="marquee-row scroll-right" id="row2"></div>
-        <div class="marquee-row scroll-left" id="row3"></div>
-        <div class="marquee-row scroll-right" id="row4"></div>
-      </div>
-    </section>
-  </main>
+<section class="galeri-wrapper">
+  <div class="wall-stage" id="wallStage">
+    <div class="marquee-row scroll-left" id="row1"></div>
+    <div class="marquee-row scroll-right" id="row2"></div>
+    <div class="marquee-row scroll-left" id="row3"></div>
+    <div class="marquee-row scroll-right" id="row4"></div>
+  </div>
+</section>
+
 
   <!-- FOOTER BERSAMA (Sesuai struktur halaman Bio Anda) -->
   <footer class="site-footer">
@@ -172,10 +78,9 @@
   </script>
 
   <!-- Script Galeri 4 Baris Acak & Kecepatan Kontras -->
-  <script>
-    // 1. Tempel seluruh daftar foto Anda di dalam kurung siku [ ] ini:
-    const images = [
-      "foto/1 - Copy.jpg",
+<script>
+  const images = [
+    "foto/1 - Copy.jpg",
 "foto/1.jpg",
 "foto/19c72916687f45ed848b062758f82749.jpg",
 "foto/2 - Copy.jpg",
@@ -252,107 +157,108 @@
 "foto/console1 R1.png",
 "foto/MEJA TV.png",
 
-    ];
+  ];
 
-    function shuffleArray(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
+  function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
     }
+    return array;
+  }
 
-    const rows = [
-      document.getElementById('row1'),
-      document.getElementById('row2'),
-      document.getElementById('row3'),
-      document.getElementById('row4')
-    ];
+  const rows = [
+    document.getElementById('row1'),
+    document.getElementById('row2'),
+    document.getElementById('row3'),
+    document.getElementById('row4')
+  ];
 
-    const speedTiers = shuffleArray([18, 30, 48, 75]);
+  const speedTiers = shuffleArray([18, 30, 48, 75]);
 
-    rows.forEach((rowEl, index) => {
-      const duration = (speedTiers[index] + (Math.random() * 4 - 2)).toFixed(2);
-      rowEl.style.animationDuration = `${duration}s`;
-      const randomDelay = -(Math.random() * duration).toFixed(2);
-      rowEl.style.animationDelay = `${randomDelay}s`;
-    });
+  rows.forEach((rowEl, index) => {
+    const duration = (speedTiers[index] + (Math.random() * 4 - 2)).toFixed(2);
+    rowEl.style.animationDuration = `${duration}s`;
+    const randomDelay = -(Math.random() * duration).toFixed(2);
+    rowEl.style.animationDelay = `${randomDelay}s`;
+  });
 
-    const sizeClasses = ['', 'wide', 'square'];
-    const rowCardPairs = [[], [], [], []];
+  const sizeClasses = ['', 'wide', 'square'];
+  const rowCardPairs = [[], [], [], []];
 
-    if (images.length > 0) {
-      const shuffled = shuffleArray([...images]);
-      const itemsPerRow = 8;
+  if (images.length > 0) {
+    const shuffled = shuffleArray([...images]);
+    const itemsPerRow = 8;
 
-      rows.forEach((rowEl, rowIndex) => {
-        const rowCards = [];
+    rows.forEach((rowEl, rowIndex) => {
+      const rowCards = [];
 
-        for (let i = 0; i < itemsPerRow; i++) {
-          const src = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
-          const sizeClass = sizeClasses[(i + rowIndex) % sizeClasses.length];
+      for (let i = 0; i < itemsPerRow; i++) {
+        const src = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
+        const sizeClass = sizeClasses[(i + rowIndex) % sizeClasses.length];
 
-          const card = document.createElement('div');
-          card.className = `photo-card ${sizeClass}`;
+        const card = document.createElement('div');
+        card.className = `photo-card ${sizeClass}`;
 
-          const img = document.createElement('img');
-          img.src = src;
-          img.alt = '';
-          card.appendChild(img);
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        card.appendChild(img);
 
-          rowEl.appendChild(card);
-          rowCards.push(card);
-        }
+        rowEl.appendChild(card);
+        rowCards.push(card);
+      }
 
-        rowCards.forEach((origCard) => {
-          const cloneCard = origCard.cloneNode(true);
-          rowEl.appendChild(cloneCard);
-          rowCardPairs[rowIndex].push({
-            cards: [origCard, cloneCard],
-            imgs: [origCard.querySelector('img'), cloneCard.querySelector('img')]
-          });
+      rowCards.forEach((origCard) => {
+        const cloneCard = origCard.cloneNode(true);
+        rowEl.appendChild(cloneCard);
+        rowCardPairs[rowIndex].push({
+          cards: [origCard, cloneCard],
+          imgs: [origCard.querySelector('img'), cloneCard.querySelector('img')]
         });
       });
+    });
 
-      let currentRowTurn = 0;
+    let currentRowTurn = 0;
 
-      setInterval(() => {
-        if (images.length < 2) return;
+    setInterval(() => {
+      if (images.length < 2) return;
 
-        const targetRowPairs = rowCardPairs[currentRowTurn];
-        currentRowTurn = (currentRowTurn + 1) % 4;
+      const targetRowPairs = rowCardPairs[currentRowTurn];
+      currentRowTurn = (currentRowTurn + 1) % 4;
 
-        const visiblePairs = targetRowPairs.filter(pair =>
-          pair.cards.some(card => {
-            const rect = card.getBoundingClientRect();
-            return rect.right > 40 && rect.left < window.innerWidth - 40;
-          })
-        );
+      const visiblePairs = targetRowPairs.filter(pair =>
+        pair.cards.some(card => {
+          const rect = card.getBoundingClientRect();
+          return rect.right > 40 && rect.left < window.innerWidth - 40;
+        })
+      );
 
-        const pool = visiblePairs.length > 0 ? visiblePairs : targetRowPairs;
-        const chosenPair = pool[Math.floor(Math.random() * pool.length)];
+      const pool = visiblePairs.length > 0 ? visiblePairs : targetRowPairs;
+      const chosenPair = pool[Math.floor(Math.random() * pool.length)];
 
-        const currentlyDisplayed = new Set();
-        rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
+      const currentlyDisplayed = new Set();
+      rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
 
-        const unusedImages = images.filter(src => !currentlyDisplayed.has(src));
-        const candidatePool = unusedImages.length > 0 ? unusedImages : images.filter(src => src !== chosenPair.imgs[0].getAttribute('src'));
-        const nextSrc = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+      const unusedImages = images.filter(src => !currentlyDisplayed.has(src));
+      const candidatePool = unusedImages.length > 0 ? unusedImages : images.filter(src => src !== chosenPair.imgs[0].getAttribute('src'));
+      const nextSrc = candidatePool[Math.floor(Math.random() * candidatePool.length)];
 
-        const preloader = new Image();
-        preloader.src = nextSrc;
-        preloader.onload = () => {
-          chosenPair.imgs.forEach(img => img.classList.add('fade-out'));
-          setTimeout(() => {
-            chosenPair.imgs.forEach(img => {
-              img.src = nextSrc;
-              img.classList.remove('fade-out');
-            });
-          }, 800);
-        };
-      }, 1500);
-    }
-  </script>
+      const preloader = new Image();
+      preloader.src = nextSrc;
+      preloader.onload = () => {
+        chosenPair.imgs.forEach(img => img.classList.add('fade-out'));
+        setTimeout(() => {
+          chosenPair.imgs.forEach(img => {
+            img.src = nextSrc;
+            img.classList.remove('fade-out');
+          });
+        }, 800);
+      };
+    }, 1500);
+  }
+</script>
+
 
 </body>
 </html>
