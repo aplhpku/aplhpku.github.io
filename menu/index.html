@@ -241,87 +241,104 @@
     <script src="../script.js?v=12" defer></script>
 
     <!-- JS Galeri 4 Baris Acak & Otomatis -->
-        <script>
-        // 1. Tempel seluruh daftar foto Anda di dalam kurung siku [ ] ini:
-        const images = [
+            <!-- JS Galeri 4 Baris Acak & Otomatis (Dengan Penyamaran Blob URL) -->
+    <script>
+        // 1. Daftar file asli di folder foto/
+        const rawImages = [
             "foto/1 - Copy.jpg",
-"foto/1.jpg",
-"foto/19c72916687f45ed848b062758f82749.jpg",
-"foto/2 - Copy.jpg",
-"foto/2.jpg",
-"foto/20221205_160232.jpg",
-"foto/20221205_160250.jpg",
-"foto/20221205_160518.jpg",
-"foto/20221205_160552.jpg",
-"foto/20221205_160606.jpg",
-"foto/20221205_160619.jpg",
-"foto/20221205_160630.jpg",
-"foto/20221205_160731.jpg",
-"foto/20221205_160747.jpg",
-"foto/20221205_160820.jpg",
-"foto/3 - Copy.jpg",
-"foto/3.jpg",
-"foto/4 - Copy.jpg",
-"foto/4.jpg",
-"foto/53914c7d15bd4698a9dd9aab3721738c.jpg",
-"foto/6061def885c44d3095cdeeb732d07a96.jpg",
-"foto/BIRDEYE 1.jpg",
-"foto/BIRDEYE 2.jpg",
-"foto/BOUVALDIA LIV ROOM (1).jpg",
-"foto/BOUVALDIA LIV ROOM (2).jpg",
-"foto/cam1.jpg",
-"foto/cam2.jpg",
-"foto/cam3.jpg",
-"foto/cam4.jpg",
-"foto/cam5.jpg",
-"foto/front-1.jpg",
-"foto/IMG-20160222-WA0007.jpg",
-"foto/IMG-20221206-WA0166.jpg",
-"foto/IMG-20221206-WA0172.jpg",
-"foto/IMG-20221206-WA0174.jpg",
-"foto/IMG_6169.JPG",
-"foto/IMG_6170.JPG",
-"foto/large bedroom (1).jpg",
-"foto/large bedroom (2).jpg",
-"foto/large bedroom (3).jpg",
-"foto/LIFT REV1.jpg",
-"foto/liv room (1).jpg",
-"foto/liv room (2).jpg",
-"foto/liv room (3).jpg",
-"foto/liv room (4).jpg",
-"foto/liv room2 - Copy.jpg",
-"foto/liv room2.jpg",
-"foto/liv room3 - Copy.jpg",
-"foto/liv room3.jpg",
-"foto/liv room4 - Copy.jpg",
-"foto/liv room4.jpg",
-"foto/MEJA MAKAN 1500X750.jpg",
-"foto/RSL.jpg",
-"foto/small bedroom (1).jpg",
-"foto/small bedroom (2).jpg",
-"foto/small bedroom 1 - Copy.jpg",
-"foto/small bedroom 1.jpg",
-"foto/dapur ancol (1).jpeg",
-"foto/dapur ancol (2).jpeg",
-"foto/dapur ancol (3).jpeg",
-"foto/dapur ancol (4).jpeg",
-"foto/Gemini_Generated_Image (1).jpeg",
-"foto/Gemini_Generated_Image (2).jpeg",
-"foto/Gemini_Generated_Image (3).jpeg",
-"foto/Gemini_Generated_Image - Copy.jpeg",
-"foto/Gemini_Generated_Image.jpeg",
-"foto/kamar ancol (1).jpeg",
-"foto/kamar ancol (2).jpeg",
-"foto/kamar ancol (3).jpeg",
-"foto/kamar ancol (4).jpeg",
-"foto/c1.png",
-"foto/c2.png",
-"foto/c3.png",
-"foto/COFFEE TABLE.png",
-"foto/console1 R1.png",
-"foto/MEJA TV.png",
-
+            "foto/1.jpg",
+            "foto/19c72916687f45ed848b062758f82749.jpg",
+            "foto/2 - Copy.jpg",
+            "foto/2.jpg",
+            "foto/20221205_160232.jpg",
+            "foto/20221205_160250.jpg",
+            "foto/20221205_160518.jpg",
+            "foto/20221205_160552.jpg",
+            "foto/20221205_160606.jpg",
+            "foto/20221205_160619.jpg",
+            "foto/20221205_160630.jpg",
+            "foto/20221205_160731.jpg",
+            "foto/20221205_160747.jpg",
+            "foto/20221205_160820.jpg",
+            "foto/3 - Copy.jpg",
+            "foto/3.jpg",
+            "foto/4 - Copy.jpg",
+            "foto/4.jpg",
+            "foto/53914c7d15bd4698a9dd9aab3721738c.jpg",
+            "foto/6061def885c44d3095cdeeb732d07a96.jpg",
+            "foto/BIRDEYE 1.jpg",
+            "foto/BIRDEYE 2.jpg",
+            "foto/BOUVALDIA LIV ROOM (1).jpg",
+            "foto/BOUVALDIA LIV ROOM (2).jpg",
+            "foto/cam1.jpg",
+            "foto/cam2.jpg",
+            "foto/cam3.jpg",
+            "foto/cam4.jpg",
+            "foto/cam5.jpg",
+            "foto/front-1.jpg",
+            "foto/IMG-20160222-WA0007.jpg",
+            "foto/IMG-20221206-WA0166.jpg",
+            "foto/IMG-20221206-WA0172.jpg",
+            "foto/IMG-20221206-WA0174.jpg",
+            "foto/IMG_6169.JPG",
+            "foto/IMG_6170.JPG",
+            "foto/large bedroom (1).jpg",
+            "foto/large bedroom (2).jpg",
+            "foto/large bedroom (3).jpg",
+            "foto/LIFT REV1.jpg",
+            "foto/liv room (1).jpg",
+            "foto/liv room (2).jpg",
+            "foto/liv room (3).jpg",
+            "foto/liv room (4).jpg",
+            "foto/liv room2 - Copy.jpg",
+            "foto/liv room2.jpg",
+            "foto/liv room3 - Copy.jpg",
+            "foto/liv room3.jpg",
+            "foto/liv room4 - Copy.jpg",
+            "foto/liv room4.jpg",
+            "foto/MEJA MAKAN 1500X750.jpg",
+            "foto/RSL.jpg",
+            "foto/small bedroom (1).jpg",
+            "foto/small bedroom (2).jpg",
+            "foto/small bedroom 1 - Copy.jpg",
+            "foto/small bedroom 1.jpg",
+            "foto/dapur ancol (1).jpeg",
+            "foto/dapur ancol (2).jpeg",
+            "foto/dapur ancol (3).jpeg",
+            "foto/dapur ancol (4).jpeg",
+            "foto/Gemini_Generated_Image (1).jpeg",
+            "foto/Gemini_Generated_Image (2).jpeg",
+            "foto/Gemini_Generated_Image (3).jpeg",
+            "foto/Gemini_Generated_Image - Copy.jpeg",
+            "foto/Gemini_Generated_Image.jpeg",
+            "foto/kamar ancol (1).jpeg",
+            "foto/kamar ancol (2).jpeg",
+            "foto/kamar ancol (3).jpeg",
+            "foto/kamar ancol (4).jpeg",
+            "foto/c1.png",
+            "foto/c2.png",
+            "foto/c3.png",
+            "foto/COFFEE TABLE.png",
+            "foto/console1 R1.png",
+            "foto/MEJA TV.png"
         ];
+
+        // Cache Blob URL agar tidak mendownload ulang file yang sama
+        const blobCache = new Map();
+
+        async function getMaskedUrl(path) {
+            if (blobCache.has(path)) return blobCache.get(path);
+            try {
+                const res = await fetch(path);
+                if (!res.ok) return null;
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                blobCache.set(path, blobUrl);
+                return blobUrl;
+            } catch (e) {
+                return null;
+            }
+        }
 
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
@@ -338,7 +355,7 @@
             document.getElementById('row4')
         ];
 
-        // 2. Atur 4 tingkat kecepatan kontras via CSS Variables (--row-dur & --row-del)
+        // 2. Atur 4 tingkat kecepatan kontras via CSS Variables
         const speedTiers = shuffleArray([18, 30, 48, 75]);
 
         rows.forEach((rowEl, index) => {
@@ -351,44 +368,58 @@
         const sizeClasses = ['', 'wide', 'square'];
         const rowCardPairs = [[], [], [], []];
 
-        if (images.length > 0) {
-            const shuffled = shuffleArray([...images]);
+        async function initGaleri() {
+            if (rawImages.length === 0) return;
+
+            const shuffled = shuffleArray([...rawImages]);
             const itemsPerRow = 8;
 
+            // Buat kerangka kartu terlebih dahulu
             rows.forEach((rowEl, rowIndex) => {
                 const rowCards = [];
 
                 for (let i = 0; i < itemsPerRow; i++) {
-                    const src = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
+                    const rawPath = shuffled[(rowIndex * itemsPerRow + i) % shuffled.length];
                     const sizeClass = sizeClasses[(i + rowIndex) % sizeClasses.length];
 
                     const card = document.createElement('div');
                     card.className = `photo-card ${sizeClass}`;
 
                     const img = document.createElement('img');
-                    img.src = src;
                     img.alt = '';
                     card.appendChild(img);
 
                     rowEl.appendChild(card);
-                    rowCards.push(card);
+                    rowCards.push({ card, img, rawPath });
                 }
 
-                rowCards.forEach((origCard) => {
-                    const cloneCard = origCard.cloneNode(true);
+                rowCards.forEach(({ card, img, rawPath }) => {
+                    const cloneCard = card.cloneNode(true);
+                    const cloneImg = cloneCard.querySelector('img');
                     rowEl.appendChild(cloneCard);
-                    rowCardPairs[rowIndex].push({
-                        cards: [origCard, cloneCard],
-                        imgs: [origCard.querySelector('img'), cloneCard.querySelector('img')]
+
+                    const pairObj = {
+                        cards: [card, cloneCard],
+                        imgs: [img, cloneImg],
+                        rawPath: rawPath
+                    };
+                    rowCardPairs[rowIndex].push(pairObj);
+
+                    // Muat gambar awal dalam bentuk Blob URL
+                    getMaskedUrl(rawPath).then(maskedUrl => {
+                        if (maskedUrl) {
+                            img.src = maskedUrl;
+                            cloneImg.src = maskedUrl;
+                        }
                     });
                 });
             });
 
-            // 3. Ganti foto bergiliran (Baris 1 -> 2 -> 3 -> 4) hanya pada kartu yang terlihat di layar
+            // 3. Ganti foto bergiliran (Baris 1 -> 2 -> 3 -> 4) dengan Blob URL
             let currentRowTurn = 0;
 
-            setInterval(() => {
-                if (images.length < 2) return;
+            setInterval(async () => {
+                if (rawImages.length < 2) return;
 
                 const targetRowPairs = rowCardPairs[currentRowTurn];
                 currentRowTurn = (currentRowTurn + 1) % 4;
@@ -404,25 +435,36 @@
                 const chosenPair = pool[Math.floor(Math.random() * pool.length)];
 
                 const currentlyDisplayed = new Set();
-                rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.imgs[0].getAttribute('src'))));
+                rowCardPairs.forEach(row => row.forEach(p => currentlyDisplayed.add(p.rawPath)));
 
-                const unusedImages = images.filter(src => !currentlyDisplayed.has(src));
-                const candidatePool = unusedImages.length > 0 ? unusedImages : images.filter(src => src !== chosenPair.imgs[0].getAttribute('src'));
-                const nextSrc = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+                const unusedImages = rawImages.filter(src => !currentlyDisplayed.has(src));
+                const candidatePool = unusedImages.length > 0 ? unusedImages : rawImages.filter(src => src !== chosenPair.rawPath);
+                const nextRawPath = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+
+                const nextMaskedUrl = await getMaskedUrl(nextRawPath);
+                if (!nextMaskedUrl) return;
 
                 const preloader = new Image();
-                preloader.src = nextSrc;
+                preloader.src = nextMaskedUrl;
                 preloader.onload = () => {
+                    chosenPair.rawPath = nextRawPath;
                     chosenPair.imgs.forEach(img => img.classList.add('fade-out'));
                     setTimeout(() => {
                         chosenPair.imgs.forEach(img => {
-                            img.src = nextSrc;
+                            img.src = nextMaskedUrl;
                             img.classList.remove('fade-out');
                         });
                     }, 800);
                 };
             }, 1500);
         }
+
+        // Mencegah klik kanan pada gambar galeri (opsional)
+        document.querySelector('.galeri-stage-box').addEventListener('contextmenu', e => {
+            if (e.target.tagName === 'IMG') e.preventDefault();
+        });
+
+        initGaleri();
     </script>
 
 </body>
