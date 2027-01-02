@@ -243,23 +243,34 @@
     <!-- JS Galeri 4 Baris Acak & Otomatis -->
             <!-- JS Galeri 4 Baris Acak & Otomatis (Dengan Penyamaran Blob URL) -->
         <!-- JS Galeri 4 Baris Acak & Otomatis (Baca daftar.txt + Blob URL) -->
+        <!-- JS Galeri 4 Baris Acak & Otomatis (Fix Jalur Absolut & Case-Sensitive) -->
     <script>
         let rawImages = [];
         const blobCache = new Map();
 
         async function getMaskedUrl(path) {
             if (blobCache.has(path)) return blobCache.get(path);
-            try {
-                // encodeURI memastikan spasi & tanda kurung pada nama file tetap terbaca
-                const res = await fetch(encodeURI(path));
-                if (!res.ok) return null;
-                const blob = await res.blob();
-                const blobUrl = URL.createObjectURL(blob);
-                blobCache.set(path, blobUrl);
-                return blobUrl;
-            } catch (e) {
-                return null;
+
+            // Siapkan variasi ekstensi huruf kecil & besar untuk server Linux GitHub Pages
+            const candidates = [path];
+            if (path.endsWith('.jpg')) candidates.push(path.slice(0, -4) + '.JPG');
+            else if (path.endsWith('.JPG')) candidates.push(path.slice(0, -4) + '.jpg');
+            else if (path.endsWith('.jpeg')) candidates.push(path.slice(0, -5) + '.JPEG');
+            else if (path.endsWith('.png')) candidates.push(path.slice(0, -4) + '.PNG');
+
+            for (const candidate of candidates) {
+                try {
+                    const res = await fetch(encodeURI(candidate));
+                    if (res.ok) {
+                        const blob = await res.blob();
+                        const blobUrl = URL.createObjectURL(blob);
+                        blobCache.set(path, blobUrl);
+                        return blobUrl;
+                    }
+                } catch (e) {}
             }
+            console.warn('File tidak ditemukan di server:', path);
+            return null;
         }
 
         function shuffleArray(array) {
@@ -291,18 +302,24 @@
 
         async function initGaleri() {
             try {
-                const resTxt = await fetch('daftar.txt');
-                if (!resTxt.ok) return;
+                // Gunakan jalur absolut agar selalu tepat sasaran
+                const resTxt = await fetch('/menu/daftar.txt?v=' + Date.now());
+                if (!resTxt.ok) {
+                    console.error('Gagal memuat /menu/daftar.txt, status:', resTxt.status);
+                    return;
+                }
                 const teksTxt = await resTxt.text();
-                
-                // Bersihkan tanda kutip (") dan koma (,) dari daftar.txt
+
                 rawImages = teksTxt
                     .split(/\r?\n/)
                     .map(s => s.replace(/["',]/g, '').trim())
                     .filter(Boolean)
-                    .map(nama => nama.startsWith('foto/') ? nama : `foto/${nama}`);
+                    .map(nama => {
+                        const bersih = nama.replace(/^\/?menu\//, '').replace(/^foto\//, '');
+                        return `/menu/foto/${bersih}`;
+                    });
             } catch (e) {
-                console.error('Gagal membaca daftar.txt:', e);
+                console.error('Error membaca daftar.txt:', e);
                 return;
             }
 
@@ -399,6 +416,7 @@
 
         initGaleri();
     </script>
+
 
 
 </body>
