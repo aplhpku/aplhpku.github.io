@@ -12,7 +12,7 @@
     "12-25": {
       judul: "Selamat Hari Natal!",
       pesan: "Damai dan sukacita menyertai Anda dan keluarga."
-    }
+    },
     // Tambahkan tanggal lain di sini, misalnya Idul Fitri atau Imlek
     "01-02": {
       judul: "Selamat Tahun Baru!",
