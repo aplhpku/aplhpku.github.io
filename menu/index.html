@@ -211,6 +211,72 @@
             .galeri-stage-box .photo-card.wide { width: 210px; }
             .galeri-stage-box .photo-card.square { width: 130px; }
         }
+
+                    /* ===== POPUP LIGHTBOX FOTO FULL ===== */
+        .galeri-stage-box .photo-card {
+            cursor: pointer;
+        }
+
+        .foto-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 12, 16, 0.92);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .foto-lightbox.aktif {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .foto-lightbox img {
+            max-width: 92vw;
+            max-height: 88dvh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--gold-main);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px var(--gold-glow);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .foto-lightbox.aktif img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(28, 31, 38, 0.9);
+            border: 1px solid var(--gold-main);
+            color: var(--gold-bright);
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--gold-main);
+            color: #0f1115;
+            transform: scale(1.08);
+        }
+
     </style>
 
 
@@ -233,6 +299,12 @@
         </section>
 
     </main>
+
+        <!-- Modal Popup Foto Full -->
+    <div class="foto-lightbox" id="fotoLightbox" role="dialog" aria-modal="true" aria-label="Tampilan Foto Penuh">
+        <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Tutup Foto">&times;</button>
+        <img id="imgLightboxFull" src="" alt="Foto Portofolio">
+    </div>
 
     <!-- Footer otomatis dari script.js -->
     <div data-site-footer></div>
@@ -415,6 +487,46 @@
         }
 
         document.querySelector('.galeri-stage-box').addEventListener('contextmenu', e => {
+            if (e.target.tagName === 'IMG') e.preventDefault();
+        });
+
+                // ===== LOGIKA BUKA & TUTUP POPUP LIGHTBOX =====
+        const lightboxModal = document.getElementById('fotoLightbox');
+        const lightboxImg = document.getElementById('imgLightboxFull');
+        const btnCloseLightbox = document.getElementById('btnCloseLightbox');
+
+        // Gunakan event delegation agar foto asli maupun kloningannya bisa diklik
+        document.querySelector('.galeri-stage-box').addEventListener('click', (e) => {
+            const card = e.target.closest('.photo-card');
+            if (!card) return;
+            const img = card.querySelector('img');
+            if (img && img.src) {
+                lightboxImg.src = img.src;
+                lightboxModal.classList.add('aktif');
+            }
+        });
+
+        function tutupLightbox() {
+            lightboxModal.classList.remove('aktif');
+            setTimeout(() => { lightboxImg.src = ''; }, 300);
+        }
+
+        btnCloseLightbox.addEventListener('click', tutupLightbox);
+
+        // Tutup popup jika area gelap di luar foto diklik
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) tutupLightbox();
+        });
+
+        // Tutup popup dengan tombol Escape (Esc) di keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightboxModal.classList.contains('aktif')) {
+                tutupLightbox();
+            }
+        });
+
+        // Mencegah klik kanan pada foto di dalam popup
+        lightboxModal.addEventListener('contextmenu', e => {
             if (e.target.tagName === 'IMG') e.preventDefault();
         });
 
