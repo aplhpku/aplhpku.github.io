@@ -39,8 +39,7 @@
     "03-26": {
       label: "Momen Spesial",
       judul: "Memperingati Wafat Yesus Kristus",
-      pesan: "Selamat Memperingati Wafat Yesus Kristus. Semoga pengorbanan dan kasih-Nya yang agung senantiasa membawa kedamaian, pengharapan baru, serta kekuatan bagi Anda dan keluarga.
-."
+      pesan: "Selamat Memperingati Wafat Yesus Kristus. Semoga pengorbanan dan kasih-Nya yang agung senantiasa membawa kedamaian, pengharapan baru, serta kekuatan bagi Anda dan keluarga."
     },
     "03-28": {
       label: "Momen Spesial",
