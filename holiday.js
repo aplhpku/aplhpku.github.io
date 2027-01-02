@@ -4,12 +4,83 @@
     "01-01": {
       label: "Momen Spesial",
       judul: "Selamat Tahun Baru!",
-      pesan: "Semoga tahun ini membawa kebahagiaan, kesehatan, dan kesuksesan dalam setiap langkah Anda."
+      pesan: "Semoga tahun ini membawa kebahagiaan, kesehatan, dan kesuksesan dalam setiap langkah kita."
     },
     "01-02": {
       label: "Momen Spesial",
       judul: "Selamat Tahun Baru!",
-      pesan: "Semoga tahun ini membawa kebahagiaan, kesehatan, dan kesuksesan dalam setiap langkah Anda."
+      pesan: "Semoga tahun ini membawa kebahagiaan, kesehatan, dan kesuksesan dalam setiap langkah kita."
+    },
+    "01-05": {
+      label: "Momen Spesial",
+      judul: "Isra Mi'raj Nabi Muhammad SAW",
+      pesan: "Selamat Memperingati Isra Mi'raj Nabi Muhammad SAW. Semoga momentum penuh hikmah ini membawa keberkahan, kedamaian, dan semangat untuk terus menebar kebaikan dalam setiap langkah kita."
+    },
+    "02-06": {
+      label: "Momen Spesial",
+      judul: "Tahun Baru Imlek",
+      pesan: "Gong Xi Fa Cai! Selamat Tahun Baru Imlek. Semoga di tahun ini, segala usaha senantiasa dilancarkan, serta kesehatan, kedamaian, dan kemakmuran menyertai Anda dan keluarga."
+    },
+    "03-08": {
+      label: "Momen Spesial",
+      judul: "Hari Suci Nyepi",
+      pesan: "Selamat Hari Suci Nyepi. Mari jadikan momentum keheningan ini sebagai ruang untuk menenangkan hati, menyucikan diri, dan menyambut lembaran baru dengan penuh kedamaian."
+    },
+    "03-10": {
+      label: "Momen Spesial",
+      judul: "Hari Raya Idul Fitri",
+      pesan: "Selamat Merayakan Hari Raya Idul Fitri. Di hari kemenangan yang suci ini, mari saling memaafkan dan membuka lembaran baru dengan hati yang bersih. Mohon maaf lahir dan batin."
+    },
+    "03-11": {
+      label: "Momen Spesial",
+      judul: "Hari Raya Idul Fitri",
+      pesan: "Selamat Merayakan Hari Raya Idul Fitri. Di hari kemenangan yang suci ini, mari saling memaafkan dan membuka lembaran baru dengan hati yang bersih. Mohon maaf lahir dan batin."
+    },
+    "03-26": {
+      label: "Momen Spesial",
+      judul: "Memperingati Wafat Yesus Kristus",
+      pesan: "Selamat Memperingati Wafat Yesus Kristus. Semoga pengorbanan dan kasih-Nya yang agung senantiasa membawa kedamaian, pengharapan baru, serta kekuatan bagi Anda dan keluarga.
+."
+    },
+    "03-28": {
+      label: "Momen Spesial",
+      judul: "Selamat Hari Paskah",
+      pesan: "Selamat Hari Paskah! Semoga cahaya kebangkitan Yesus Kristus membawa harapan baru, kedamaian, serta sukacita yang melimpah dalam setiap langkah Anda dan keluarga."
+    },
+    "05-01": {
+      label: "Momen Spesial",
+      judul: "Selamat Hari Buruh",
+      pesan: "Selamat Hari Buruh 1 Mei. Menghargai setiap peluh, ketekunan, dan semangat berkarya yang tak pernah padam. Semoga setiap usaha hari ini membuahkan hasil terbaik di masa depan."
+    },
+    "05-06": {
+      label: "Momen Spesial",
+      judul: "Selamat Memperingati Kenaikan Yesus Kristus",
+      pesan: "Semoga kasih, pengharapan, dan damai sejahtera dari-Nya senantiasa menyertai serta menguatkan setiap langkah Anda."
+    },
+    "05-17": {
+      label: "Momen Spesial",
+      judul: "Idul Adha 1448 H",
+      pesan: "Selamat Merayakan Idul Adha 1448 H. Di hari yang penuh makna ini, semoga setiap niat tulus dan kebaikan kita diterima oleh Allah SWT serta menghadirkan kebahagiaan bagi orang-orang di sekitar kita."
+    },
+    "05-20": {
+      label: "Momen Spesial",
+      judul: "Memperingati Hari Raya Waisak",
+      pesan: "Selamat Memperingati Hari Raya Waisak. Mari tebarkan cinta kasih, ketulusan, dan kedamaian dalam setiap pikiran, ucapan, maupun perbuatan."
+    },
+    "06-01": {
+      label: "Momen Spesial",
+      judul: "Hari Lahir Pancasila",
+      pesan: "Selamat Hari Lahir Pancasila. Beda suku, budaya, dan bahasa, namun tetap satu tujuan dalam semangat Bhinneka Tunggal Ika."
+    },
+    "06-06": {
+      label: "Momen Spesial",
+      judul: "Tahun Baru Islam",
+      pesan: "Selamat Menyambut Tahun Baru Islam. Mari jadikan momentum 1 Muharram ini sebagai awal langkah yang penuh kebaikan, kedamaian hati, dan keberkahan bagi kita beserta keluarga."
+    },
+    "08-15": {
+      label: "Momen Spesial",
+      judul: "Maulid Nabi Muhammad SAW",
+      pesan: "Selamat Merayakan Maulid Nabi Muhammad SAW. Di hari kelahiran Baginda Rasul yang penuh berkah ini, semoga hati kita senantiasa dipenuhi cinta kasih, kedamaian, serta syafaat-Nya kelak."
     },
     "08-17": {
       label: "Hari Kemerdekaan",
@@ -20,6 +91,11 @@
       label: "Hari Raya",
       judul: "Selamat Hari Natal!",
       pesan: "Semoga damai, kehangatan, dan sukacita senantiasa menyertai Anda dan keluarga."
+    },
+    "12-26": {
+      label: "Momen Spesial",
+      judul: "Isra Mi'raj Nabi Muhammad SAW",
+      pesan: "Selamat Memperingati Isra Mi'raj Nabi Muhammad SAW. Semoga momentum penuh hikmah ini membawa keberkahan, kedamaian, dan semangat untuk terus menebar kebaikan dalam setiap langkah kita."
     }
   };
 
