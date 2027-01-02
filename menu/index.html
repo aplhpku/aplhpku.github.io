@@ -248,10 +248,9 @@
         let rawImages = [];
         const blobCache = new Map();
 
-        async function getMaskedUrl(path) {
+                async function getMaskedUrl(path) {
             if (blobCache.has(path)) return blobCache.get(path);
 
-            // Siapkan variasi ekstensi huruf kecil & besar untuk server Linux GitHub Pages
             const candidates = [path];
             if (path.endsWith('.jpg')) candidates.push(path.slice(0, -4) + '.JPG');
             else if (path.endsWith('.JPG')) candidates.push(path.slice(0, -4) + '.jpg');
@@ -263,15 +262,20 @@
                     const res = await fetch(encodeURI(candidate));
                     if (res.ok) {
                         const blob = await res.blob();
-                        const blobUrl = URL.createObjectURL(blob);
-                        blobCache.set(path, blobUrl);
-                        return blobUrl;
+                        // Ubah menjadi data: URL agar lolos aturan CSP img-src
+                        const dataUrl = await new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.onloadend = () => resolve(reader.result);
+                            reader.readAsDataURL(blob);
+                        });
+                        blobCache.set(path, dataUrl);
+                        return dataUrl;
                     }
                 } catch (e) {}
             }
-            console.warn('File tidak ditemukan di server:', path);
             return null;
         }
+
 
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
